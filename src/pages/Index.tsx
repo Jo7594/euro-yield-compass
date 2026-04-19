@@ -16,7 +16,6 @@ const Index = () => {
   const setDate = useAppStore((s) => s.setDate);
   const setPlaying = useAppStore((s) => s.setPlaying);
 
-  // Playback animation
   useEffect(() => {
     if (!playing) return;
     const id = window.setInterval(() => {
@@ -37,16 +36,22 @@ const Index = () => {
       <TopBar />
 
       <div className="flex-1 flex flex-col lg:flex-row min-h-0">
-        <main className="flex-1 min-w-0 px-4 md:px-8 py-6 overflow-auto">
+        <main className="flex-1 min-w-0 px-4 md:px-10 py-8 overflow-auto">
           <div className="max-w-5xl mx-auto">
-            <header className="mb-6 animate-fade-in">
-              <p className="text-tiny mb-2">Live ranking · 10-Year Sovereign Yields</p>
-              <h2 className="font-serif text-3xl md:text-4xl leading-tight tracking-tight">
-                The race for sovereign risk premia
+            <header className="mb-8 animate-fade-in">
+              <div className="flex items-center gap-2 mb-3">
+                <span className="inline-block h-1.5 w-1.5 rounded-full bg-[hsl(var(--highlight))] animate-pulse" />
+                <p className="text-tiny">Live ranking · 10-Year Sovereign Yields</p>
+              </div>
+              <h2 className="font-serif text-[34px] md:text-[44px] leading-[1.05] tracking-tight max-w-3xl">
+                The race for sovereign{" "}
+                <span className="italic text-foreground/85">risk premia</span>.
               </h2>
-              <p className="mt-2 text-sm text-muted-foreground max-w-2xl">
-                Countries are ordered by their 10-year government bond yield on the selected date.
-                Spreads are computed against the chosen benchmark. Press play to watch the order shift through history.
+              <p className="mt-4 text-[14px] text-muted-foreground max-w-2xl leading-relaxed">
+                Eleven European sovereigns, ordered by their 10-year yield on the selected date.
+                Spreads are computed against the chosen benchmark. Press{" "}
+                <span className="text-foreground font-medium">play</span> to watch the order
+                shift through fifteen years of macro history.
               </p>
             </header>
 
@@ -56,9 +61,10 @@ const Index = () => {
           </div>
         </main>
 
-        <aside className="w-full lg:w-[340px] xl:w-[380px] border-t lg:border-t-0 lg:border-l border-border bg-sidebar/40">
-          <div className="p-5 space-y-6 overflow-auto max-h-[calc(100vh-180px)] lg:max-h-[calc(100vh-180px)]">
+        <aside className="w-full lg:w-[360px] xl:w-[400px] border-t lg:border-t-0 lg:border-l border-border bg-sidebar/40">
+          <div className="p-5 lg:p-6 space-y-7 overflow-auto max-h-[calc(100vh-180px)]">
             <StatsPanel />
+            <div className="h-px bg-border/70" />
             <EventsFeed />
           </div>
         </aside>

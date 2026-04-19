@@ -11,16 +11,16 @@ export function BenchmarkSelect() {
 
   return (
     <div className="flex items-center gap-1.5">
-      <span className="text-tiny hidden md:inline">vs</span>
+      <span className="text-tiny hidden md:inline">Bench</span>
       <Select value={benchmark} onValueChange={(v) => setBenchmark(v as Benchmark)}>
-        <SelectTrigger className="h-9 w-[140px] text-xs font-medium">
+        <SelectTrigger className="control-surface h-9 w-[160px] text-[12px] font-medium border-0 px-3 [&>span]:truncate">
           <SelectValue />
         </SelectTrigger>
-        <SelectContent>
-          <SelectItem value="DE">🇩🇪 Germany (Bund)</SelectItem>
-          <SelectItem value="FR">🇫🇷 France (OAT)</SelectItem>
-          <SelectItem value="IT">🇮🇹 Italy (BTP)</SelectItem>
-          <SelectItem value="ES">🇪🇸 Spain (Bonos)</SelectItem>
+        <SelectContent className="border-border">
+          <SelectItem value="DE">🇩🇪 Germany · Bund</SelectItem>
+          <SelectItem value="FR">🇫🇷 France · OAT</SelectItem>
+          <SelectItem value="IT">🇮🇹 Italy · BTP</SelectItem>
+          <SelectItem value="ES">🇪🇸 Spain · Bonos</SelectItem>
           <SelectItem value="AVG">∑ Euro-area average</SelectItem>
           <div className="my-1 border-t border-border" />
           {COUNTRIES.filter((c) => !["DE", "FR", "IT", "ES"].includes(c.code)).map((c) => (
