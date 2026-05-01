@@ -13,6 +13,7 @@ import { FranceYieldRankChart } from "@/components/chart/FranceYieldRankChart";
 import { WhyThisWebsitePage } from "@/components/workspace/WhyThisWebsitePage";
 import { LabEntryPage } from "@/components/workspace/LabEntryPage";
 import { April15LeaguePage } from "@/components/workspace/April15LeaguePage";
+import { NiceFiguresPage } from "@/components/workspace/NiceFiguresPage";
 import CustomAnalysis from "@/pages/CustomAnalysis";
 import NotFound from "@/pages/NotFound";
 import Index from "@/pages/Index";
@@ -62,6 +63,7 @@ describe("chart panels mount without throwing", () => {
     { name: "OneYearHallOfFame", el: <OneYearHallOfFame /> },
     { name: "FranceYieldRankChart", el: <FranceYieldRankChart /> },
     { name: "April15LeaguePage", el: <April15LeaguePage /> },
+    { name: "NiceFiguresPage", el: <NiceFiguresPage /> },
     { name: "WhyThisWebsitePage", el: <WhyThisWebsitePage /> },
   ];
 

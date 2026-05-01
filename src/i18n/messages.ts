@@ -246,6 +246,27 @@ export const enMessages = {
   "lab.cardBody": "Dedicated page for custom analysis and advanced comparisons.",
   "lab.enter": "Enter lab mode",
 
+  "funStats.tiny": "One-day moves",
+  "funStats.title": "Nice figures",
+  "funStats.subtitle":
+    "Largest moves from one trading print to the next: 10Y yield and spread vs the benchmark you pick in the top bar.",
+  "funStats.method":
+    "Each row compares two consecutive sessions in this dataset (last available daily print). The “previous print” is the prior trading day in the series — not always the previous calendar day. When several calendar days sit between the two prints, that usually reflects weekends or days without a daily fixing; the last column states how many calendar days elapsed.",
+  "funStats.benchHint": "Spread column uses the benchmark selected above (Bench): {bench}.",
+  "funStats.rankingNote":
+    "Top 5 per country, ranked by largest absolute move (bp). Sign shows direction on that session.",
+  "funStats.colRank": "#",
+  "funStats.colEndDate": "End session",
+  "funStats.colDelta": "Δ bp",
+  "funStats.colPrevPrint": "Previous print",
+  "funStats.colCalendar": "Calendar",
+  "funStats.gapConsecutive": "Next trading day (1 calendar day).",
+  "funStats.gapMulti":
+    "{n} calendar days since the previous print (e.g. weekend or consecutive non-trading days — no daily fixing in this series on those dates).",
+  "funStats.yieldSection": "10Y yield — largest day-to-day moves",
+  "funStats.spreadSection": "Spread vs {bench} — largest day-to-day moves",
+  "funStats.spreadNA": "Spread versus the selected benchmark is always zero for this country.",
+
   "labPage.title": "Analysis lab",
   "labPage.subtitle": "Pick countries, a window in time, then reshape the series — spreads, yield changes, z scores, and scales.",
   "labPage.back": "Main workspace",
@@ -616,6 +637,27 @@ const frMessages: { [K in keyof typeof enMessages]: string } = {
   "lab.cardTitle": "Espace Lab",
   "lab.cardBody": "Page dédiée à l’analyse personnalisée et aux comparaisons avancées.",
   "lab.enter": "Entrer en mode Espace Lab",
+
+  "funStats.tiny": "Mouvements jour à jour",
+  "funStats.title": "Chiffres sympa",
+  "funStats.subtitle":
+    "Les plus forts écarts d’une cotation de bourse à la suivante : rendement 10 ans et spread vs le benchmark choisi dans la barre du haut.",
+  "funStats.method":
+    "Chaque ligne compare deux séances consécutives dans ce jeu de données (dernier print journalier disponible). La « cotation précédente » est le jour de bourse précédent dans la série — pas forcément la veille calendaire. Quand plusieurs jours calendaires s’écoulent entre les deux dates, c’est en général le week-end ou des jours sans fixing quotidien ; la dernière colonne indique combien de jours calendaires se sont écoulés.",
+  "funStats.benchHint": "Le spread utilise le benchmark sélectionné ci-dessus (Bench) : {bench}.",
+  "funStats.rankingNote":
+    "Top 5 par pays, classés par plus grand écart absolu (pb). Le signe indique le sens du mouvement ce jour-là.",
+  "funStats.colRank": "#",
+  "funStats.colEndDate": "Date fin",
+  "funStats.colDelta": "Δ pb",
+  "funStats.colPrevPrint": "Cotation précédente",
+  "funStats.colCalendar": "Écart calendaire",
+  "funStats.gapConsecutive": "Séance de bourse suivante (1 jour calendaire).",
+  "funStats.gapMulti":
+    "{n} jours calendaires depuis la cotation précédente (ex. week-end ou suite de jours sans fixing — pas de donnée quotidienne ces jours-là dans cette série).",
+  "funStats.yieldSection": "Rendement 10 ans — plus forts mouvements jour à jour",
+  "funStats.spreadSection": "Spread vs {bench} — plus forts mouvements jour à jour",
+  "funStats.spreadNA": "Le spread vs le benchmark sélectionné est toujours nul pour ce pays.",
 
   "labPage.title": "Espace d’analyse",
   "labPage.subtitle":

@@ -8,8 +8,8 @@ import { LOCALE_STORAGE_KEY, readStoredLocale } from "@/i18n/locale";
 export type RowMetric =
   | "rank" | "yield" | "spread" | "change1d" | "change1m" | "change1y" | "vol" | "spark";
 
-export type WorkspacePanel = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8;
-export const MAX_WORKSPACE_PANEL: WorkspacePanel = 8;
+export type WorkspacePanel = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9;
+export const MAX_WORKSPACE_PANEL: WorkspacePanel = 9;
 
 interface AppState {
   date: string;
@@ -18,7 +18,7 @@ interface AppState {
   playing: boolean;
   speed: number; // days per tick
   selectedCountry: CountryCode | null;
-  /** 0 = ranking, 1 = all-countries charts, 2 = FR dissolution, 3 = FR repricing, 4 = 1Y moves, 5 = rationale, 6 = lab entry, 7 = France yield rank, 8 = April 15 league */
+  /** 0 = ranking, 1 = all-countries charts, 2 = FR dissolution, 3 = FR repricing, 4 = 1Y moves, 5 = rationale, 6 = lab entry, 7 = France yield rank, 8 = April 15 league, 9 = nice figures */
   workspacePanel: WorkspacePanel;
   locale: AppLocale;
   setDate: (d: string) => void;

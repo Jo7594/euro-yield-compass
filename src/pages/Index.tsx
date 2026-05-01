@@ -30,6 +30,7 @@ const importOneYear = () => import("@/components/chart/OneYearYieldChangeSignedL
 const importWhy = () => import("@/components/workspace/WhyThisWebsitePage");
 const importFranceRank = () => import("@/components/chart/FranceYieldRankChart");
 const importAprilLeague = () => import("@/components/workspace/April15LeaguePage");
+const importNiceFigures = () => import("@/components/workspace/NiceFiguresPage");
 
 const AllCountriesYieldChart = lazy(() =>
   importAllCountries().then((m) => ({ default: m.AllCountriesYieldChart })),
@@ -51,6 +52,9 @@ const FranceYieldRankChart = lazy(() =>
 );
 const April15LeaguePage = lazy(() =>
   importAprilLeague().then((m) => ({ default: m.April15LeaguePage })),
+);
+const NiceFiguresPage = lazy(() =>
+  importNiceFigures().then((m) => ({ default: m.NiceFiguresPage })),
 );
 
 type PanelErrorBoundaryProps = { children: ReactNode };
@@ -123,6 +127,7 @@ function preloadAllPanels() {
   importWhy();
   importFranceRank();
   importAprilLeague();
+  importNiceFigures();
 }
 
 function requestIdle(cb: () => void) {
@@ -243,6 +248,7 @@ const Index = () => {
     else if (panel === 6) content = <LabEntryPage />;
     else if (panel === 7) content = <FranceYieldRankChart />;
     else if (panel === 8) content = <April15LeaguePage />;
+    else if (panel === 9) content = <NiceFiguresPage />;
 
     return (
       <div className="flex-1 min-h-0 flex flex-col px-3 md:pl-10 md:pr-8 py-3 md:py-4 animate-fade-in">
