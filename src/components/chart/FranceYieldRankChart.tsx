@@ -23,7 +23,7 @@ import {
   daySpanUtc,
 } from "@/lib/chartTimeAxis";
 import { COUNTRIES, COUNTRY_BY_CODE, type CountryCode } from "@/data/countries";
-import { LAST_DATE, nearestDate } from "@/data/yields";
+import { FIRST_DATE, LAST_DATE } from "@/data/yields";
 import { displayCountryName } from "@/i18n/countryDisplay";
 import { useDf } from "@/i18n/useDf";
 import { useT } from "@/i18n/useT";
@@ -133,7 +133,7 @@ export function FranceYieldRankChart() {
     () =>
       brushRangeForDates(
         chartData as unknown as Array<Record<string, unknown>>,
-        nearestDate("2015-01-01"),
+        FIRST_DATE,
         LAST_DATE,
       ),
     [chartData],
