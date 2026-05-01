@@ -57,28 +57,33 @@ export default function CustomAnalysis() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <header className="h-14 border-b border-border px-4 sm:px-5 flex items-center justify-between gap-3 bg-paper-deep/25">
-        <div className="min-w-0">
-          <h1 className="font-serif text-[20px] sm:text-[24px] leading-none truncate">{t("labPage.title")}</h1>
-          <p className="text-[11px] sm:text-[12px] text-muted-foreground mt-0.5 line-clamp-2 sm:line-clamp-none">
-            {t("labPage.subtitle")}
-          </p>
-        </div>
-        <div className="flex items-center gap-2 shrink-0">
-          <LanguageSwitch />
-          <Link
-            to="/"
-            className={cn(
-              "h-9 inline-flex items-center px-3 rounded-md border border-border text-[11px] font-medium",
-              "text-muted-foreground hover:text-foreground hover:bg-accent/40 transition-colors",
-            )}
-          >
-            {t("labPage.back")}
-          </Link>
+      <header className="sticky top-0 z-30 border-b border-border/80 bg-background/92 backdrop-blur-md shadow-[0_1px_0_0_hsl(var(--border)/0.5)]">
+        <div className="max-w-[1800px] mx-auto h-[3.25rem] sm:h-14 px-4 sm:px-6 flex items-center justify-between gap-4">
+          <div className="min-w-0">
+            <p className="text-[9px] uppercase tracking-[0.12em] text-muted-foreground mb-0.5 hidden sm:block">
+              {t("lab.hub.customTitle")}
+            </p>
+            <h1 className="font-serif text-[18px] sm:text-[22px] leading-tight truncate">{t("labPage.title")}</h1>
+            <p className="text-[11px] text-muted-foreground mt-0.5 line-clamp-1 sm:line-clamp-none max-w-2xl">
+              {t("labPage.subtitle")}
+            </p>
+          </div>
+          <div className="flex items-center gap-2 shrink-0">
+            <LanguageSwitch />
+            <Link
+              to="/"
+              className={cn(
+                "h-9 inline-flex items-center px-3 rounded-lg border border-border/90 text-[11px] font-medium",
+                "text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors",
+              )}
+            >
+              {t("labPage.back")}
+            </Link>
+          </div>
         </div>
       </header>
 
-      <div className="flex flex-col md:flex-row min-h-[calc(100vh-56px)]">
+      <div className="max-w-[1800px] mx-auto flex min-h-[calc(100vh-3.25rem)] flex-col sm:min-h-[calc(100vh-3.5rem)] md:flex-row">
         <CustomAnalysisControls />
         <CustomAnalysisChart
           fullSeries={fullSeries}

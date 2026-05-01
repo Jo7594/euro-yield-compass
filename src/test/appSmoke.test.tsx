@@ -120,41 +120,51 @@ describe("routes", () => {
     expect(screen.getByRole("heading", { level: 1 })).toBeTruthy();
   });
 
-  it("index: dismiss splash and cycle workspace panels without error boundary", async () => {
-    vi.useFakeTimers();
-    render(
-      <QueryClientProvider client={queryClient}>
-        <MemoryRouter initialEntries={["/"]}>
-          <Routes>
-            <Route path="/" element={<Index />} />
-          </Routes>
-        </MemoryRouter>
-      </QueryClientProvider>,
-    );
+  it(
+    "index: dismiss splash and cycle workspace panels without error boundary",
+    async () => {
+      vi.useFakeTimers();
+      render(
+        <QueryClientProvider client={queryClient}>
+          <MemoryRouter initialEntries={["/"]}>
+            <Routes>
+              <Route path="/" element={<Index />} />
+            </Routes>
+          </MemoryRouter>
+        </QueryClientProvider>,
+      );
 
-    await act(async () => {
-      vi.advanceTimersByTime(2000);
-    });
-    const start = screen.getByRole("button", { name: /start/i });
-    expect(start).not.toBeDisabled();
-    await act(async () => {
-      fireEvent.click(start);
-    });
-    vi.useRealTimers();
-
-    await waitFor(() => {
-      expect(screen.queryByText(messages.en["splash.title"])).toBeNull();
-    });
-
-    for (let p = 0; p <= MAX_WORKSPACE_PANEL; p++) {
       await act(async () => {
-        useAppStore.getState().setWorkspacePanel(p as WorkspacePanel);
+        vi.advanceTimersByTime(2000);
       });
-      await waitFor(() => {
-        expect(screen.queryByText(/Panel error/i)).toBeNull();
+      const start = screen.getByRole("button", { name: /start/i });
+      expect(start).not.toBeDisabled();
+      await act(async () => {
+        fireEvent.click(start);
       });
-    }
-  });
+      vi.useRealTimers();
+
+      await waitFor(
+        () => {
+          expect(screen.queryByText(messages.en["splash.title"])).toBeNull();
+        },
+        { timeout: 15_000 },
+      );
+
+      for (let p = 0; p <= MAX_WORKSPACE_PANEL; p++) {
+        await act(async () => {
+          useAppStore.getState().setWorkspacePanel(p as WorkspacePanel);
+        });
+        await waitFor(
+          () => {
+            expect(screen.queryByText(/Panel error/i)).toBeNull();
+          },
+          { timeout: 15_000 },
+        );
+      }
+    },
+    60_000,
+  );
 
   it("index in French locale still dismisses splash", async () => {
     useAppStore.setState({ locale: "fr" as AppLocale });

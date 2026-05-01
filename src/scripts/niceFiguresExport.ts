@@ -55,5 +55,4 @@ for (const c of COUNTRIES) {
   lines.push("");
 }
 
-// eslint-disable-next-line no-console
 console.log(lines.join("\n"));

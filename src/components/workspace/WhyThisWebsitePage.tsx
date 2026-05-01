@@ -25,7 +25,7 @@ export function WhyThisWebsitePage() {
         </div>
       </div>
 
-      <div className="px-5 md:px-10 py-7 md:py-10">
+      <div className="px-5 md:px-10 pt-7 md:pt-10 pb-below-chart-ui">
         <div className="grid gap-4 md:grid-cols-3">
           {REASON_KEYS.map((reason) => (
             <article

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Pause, Play, RotateCcw } from "lucide-react";
+import { ChevronDown, ChevronUp, Pause, Play, RotateCcw } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { DATES, FIRST_DATE, LAST_DATE, nearestDate } from "@/data/yields";
 import { EVENTS, eventThatDay, eventTitle } from "@/data/events";
@@ -36,6 +36,8 @@ export function Timeline() {
   const speed = useAppStore((s) => s.speed);
   const setSpeed = useAppStore((s) => s.setSpeed);
   const [pinnedTip, setPinnedTip] = useState<string | null>(null);
+  /** Compact “lowered” bar: slimmer footer so it hides less of the page (page 1). */
+  const [footerCompact, setFooterCompact] = useState(false);
 
   useEffect(() => {
     setPinnedTip(null);
@@ -73,9 +75,9 @@ export function Timeline() {
 
   return (
     <footer className="border-t border-border bg-card/85 backdrop-blur-md sticky bottom-0 z-20 shadow-[0_-8px_24px_-12px_hsl(220_15%_9%/0.08)]">
-      <div className="px-4 md:px-8 pt-3 pb-4">
+      <div className={cn("px-4 md:px-8 pt-3", footerCompact ? "pb-2" : "pb-4")}>
         {/* Top control row */}
-        <div className="flex items-center gap-3 mb-3">
+        <div className={cn("flex items-center gap-3", footerCompact ? "mb-2" : "mb-3")}>
           <button
             onClick={() => setPlaying(!playing)}
             className="h-9 w-9 rounded-full bg-foreground text-background flex items-center justify-center hover:opacity-90 transition-opacity shadow-soft"
@@ -119,27 +121,43 @@ export function Timeline() {
             })}
           </div>
 
-          <div className="hidden md:flex items-center gap-1.5 ml-2 flex-wrap">
-            {presets.map((p) => (
-              <button
-                key={p.labelKey}
-                onClick={() => setDate(nearestDate(p.end))}
-                className="px-2.5 h-7 text-[10.5px] uppercase tracking-[0.12em] rounded-[3px] border border-border text-muted-foreground hover:text-foreground hover:border-border-strong transition-colors"
-              >
-                {p.label}
-              </button>
-            ))}
-          </div>
+          {!footerCompact && (
+            <div className="hidden md:flex items-center gap-1.5 ml-2 flex-wrap">
+              {presets.map((p) => (
+                <button
+                  key={p.labelKey}
+                  onClick={() => {
+                    setPlaying(false);
+                    setDate(nearestDate(p.end));
+                  }}
+                  className="px-2.5 h-7 text-[10.5px] uppercase tracking-[0.12em] rounded-[3px] border border-border text-muted-foreground hover:text-foreground hover:border-border-strong transition-colors"
+                >
+                  {p.label}
+                </button>
+              ))}
+            </div>
+          )}
 
-          <div className="ml-auto flex items-baseline gap-2">
-            <span className="text-tiny hidden md:inline">{t("timeline.asOf")}</span>
-            <span className="font-serif text-[18px] leading-none tabular">
-              {df(date, "d MMM yyyy")}
-            </span>
+          <div className="ml-auto flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setFooterCompact((c) => !c)}
+              className="h-9 w-9 shrink-0 rounded-full border border-border text-muted-foreground hover:text-foreground hover:border-border-strong flex items-center justify-center transition-colors"
+              aria-expanded={!footerCompact}
+              aria-label={footerCompact ? t("timeline.expandFooter") : t("timeline.collapseFooter")}
+            >
+              {footerCompact ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
+            </button>
+            <div className="flex items-baseline gap-2">
+              <span className="text-tiny hidden md:inline">{t("timeline.asOf")}</span>
+              <span className="font-serif text-[18px] leading-none tabular">
+                {df(date, "d MMM yyyy")}
+              </span>
+            </div>
           </div>
         </div>
 
-        {episodeCtx && (
+        {!footerCompact && episodeCtx && (
           <div className="mb-3 rounded-lg border border-border bg-muted/55 px-3 py-2.5 shadow-soft">
             <p className="text-[10px] uppercase tracking-[0.12em] text-muted-foreground mb-1">
               {episodeCtx.mode === "onDate"
@@ -160,10 +178,12 @@ export function Timeline() {
           </div>
         )}
 
-        <p className="text-[10px] text-muted-foreground mb-2">{t("timeline.markerHint")}</p>
+        {!footerCompact && (
+          <p className="text-[10px] text-muted-foreground mb-2">{t("timeline.markerHint")}</p>
+        )}
 
         {/* Track */}
-        <div className="relative pt-5 pb-5">
+        <div className={cn("relative", footerCompact ? "pt-3 pb-4" : "pt-5 pb-5")}>
           {/* Event markers above the track */}
           <div className="absolute inset-x-0 top-0 h-5 pointer-events-none">
             {eventMarkers.map((e) => (
@@ -209,16 +229,21 @@ export function Timeline() {
             max={DATES.length - 1}
             step={1}
             value={[Math.max(0, idx)]}
-            onValueChange={([v]) => setDate(DATES[v])}
+            onValueChange={([v]) => {
+              setPlaying(false);
+              setDate(DATES[v]);
+            }}
           />
 
           {/* Year ticks below the track */}
           <div className="absolute inset-x-0 bottom-0 h-5 pointer-events-none">
             {yearTicks.map((tick) => {
+              const firstY = yearTicks[0]?.year;
+              const lastY = yearTicks[yearTicks.length - 1]?.year;
               const major =
                 tick.year % 4 === 0 ||
-                tick.year === yearTicks[0].year ||
-                tick.year === yearTicks[yearTicks.length - 1].year;
+                (firstY != null && tick.year === firstY) ||
+                (lastY != null && tick.year === lastY);
               return (
                 <div
                   key={tick.year}
@@ -240,14 +265,16 @@ export function Timeline() {
           </div>
 
           {/* Subtle progress label centered above the thumb */}
-          <div
-            className="absolute -top-0.5 -translate-x-1/2 hidden lg:block pointer-events-none"
-            style={{ left: `${progress}%` }}
-          >
-            <span className="text-[9.5px] tabular text-foreground/60">
-              {Math.round(progress)}%
-            </span>
-          </div>
+          {!footerCompact && (
+            <div
+              className="absolute -top-0.5 -translate-x-1/2 hidden lg:block pointer-events-none"
+              style={{ left: `${progress}%` }}
+            >
+              <span className="text-[9.5px] tabular text-foreground/60">
+                {Math.round(progress)}%
+              </span>
+            </div>
+          )}
         </div>
       </div>
     </footer>

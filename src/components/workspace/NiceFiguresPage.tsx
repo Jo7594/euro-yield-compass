@@ -470,7 +470,7 @@ export function NiceFiguresPage() {
           </div>
         </div>
 
-        <div className="rounded-b-xl px-3 sm:px-4 py-4 space-y-8">
+        <div className="rounded-b-xl px-3 sm:px-4 pt-4 pb-below-chart-ui space-y-8">
         {countriesSortedAlpha.map((c) => {
           const { yieldTop, spreadTop } = byCountry[c.code];
           const isSelfBench = benchmark !== "AVG" && benchmark === c.code;

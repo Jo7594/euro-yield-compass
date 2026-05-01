@@ -19,6 +19,7 @@ export function EventsFeed() {
   const locale = useAppStore((s) => s.locale);
   const date = useAppStore((s) => s.date);
   const setDate = useAppStore((s) => s.setDate);
+  const setPlaying = useAppStore((s) => s.setPlaying);
 
   const sorted = useMemo(() => {
     return [...EVENTS]
@@ -47,7 +48,10 @@ export function EventsFeed() {
           return (
             <li key={e.date + e.title}>
               <button
-                onClick={() => setDate(e.date)}
+                onClick={() => {
+                  setPlaying(false);
+                  setDate(e.date);
+                }}
                 className="w-full text-left px-4 py-3 flex gap-3 hover:bg-accent/40 transition-colors group"
               >
                 <div className="flex flex-col items-center pt-1 shrink-0">

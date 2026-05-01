@@ -433,7 +433,7 @@ export function FrenchDissolutionZoom() {
   const eventXYield = useMemo(() => nearestSampledDate(mainYield, eventDate), [mainYield, eventDate]);
 
   return (
-    <div className="flex flex-col rounded-xl border border-border bg-card shadow-soft overflow-x-hidden">
+    <div className="flex min-w-0 flex-col rounded-xl border border-border bg-card shadow-soft overflow-x-clip">
       <div className="px-4 py-3 border-b border-border/70 bg-paper-deep/20">
         <p className="text-[10px] uppercase tracking-[0.12em] text-muted-foreground mb-1">
           {t("chart.dissol.eventTiny")}
@@ -806,8 +806,8 @@ export function FrenchDissolutionZoom() {
         />
       </div>
 
-      <div className="px-2 pb-4">
-        <div className="max-w-4xl rounded-xl border border-border/70 bg-paper-deep/25 px-3.5 py-3 text-left shadow-soft">
+      <div className="px-2 pb-below-chart-ui">
+        <div className="relative z-[1] max-w-4xl rounded-xl border border-border/70 bg-paper-deep/25 px-3.5 py-3 text-left shadow-soft">
           <p className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
             {t("chart.dissol.spreadReadTitle")}
           </p>

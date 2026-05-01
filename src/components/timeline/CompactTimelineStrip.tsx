@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { Pause, Play } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { DATES, FIRST_DATE, LAST_DATE, nearestDate } from "@/data/yields";
 import { EVENTS, eventThatDay, eventTitle } from "@/data/events";
@@ -25,6 +26,8 @@ export function CompactTimelineStrip() {
   const locale = useAppStore((s) => s.locale);
   const date = useAppStore((s) => s.date);
   const setDate = useAppStore((s) => s.setDate);
+  const playing = useAppStore((s) => s.playing);
+  const setPlaying = useAppStore((s) => s.setPlaying);
   const [pinnedTip, setPinnedTip] = useState<string | null>(null);
 
   useEffect(() => {
@@ -82,7 +85,16 @@ export function CompactTimelineStrip() {
 
       <p className="text-[9px] text-muted-foreground mb-1.5 px-0.5">{t("timeline.markerHint")}</p>
 
-      <div className="relative pt-4 pb-4">
+      <div className="flex items-stretch gap-2">
+        <button
+          type="button"
+          onClick={() => setPlaying(!playing)}
+          className="mt-1 h-8 w-8 shrink-0 self-center rounded-full bg-foreground text-background flex items-center justify-center shadow-soft hover:opacity-90 transition-opacity"
+          aria-label={playing ? t("timeline.pause") : t("timeline.play")}
+        >
+          {playing ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3 ml-0.5" />}
+        </button>
+        <div className="relative min-w-0 flex-1 pt-4 pb-4">
         <div className="absolute inset-x-0 top-0 h-4 pointer-events-none">
           {eventMarkers.map((e) => (
             <button
@@ -128,7 +140,10 @@ export function CompactTimelineStrip() {
           max={DATES.length - 1}
           step={1}
           value={[Math.max(0, idx)]}
-          onValueChange={([v]) => setDate(DATES[v])}
+          onValueChange={([v]) => {
+            setPlaying(false);
+            setDate(DATES[v]);
+          }}
           className="[&_[role=slider]]:h-4 [&_[role=slider]]:w-4"
         />
 
@@ -153,6 +168,7 @@ export function CompactTimelineStrip() {
               </div>
             );
           })}
+        </div>
         </div>
       </div>
     </div>

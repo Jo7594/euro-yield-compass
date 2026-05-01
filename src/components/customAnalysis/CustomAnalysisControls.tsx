@@ -29,7 +29,7 @@ export function CustomAnalysisControls() {
         "bg-card/95 backdrop-blur-sm md:max-h-[calc(100vh-56px)] md:overflow-y-auto",
       )}
     >
-      <div className="p-4 space-y-5">
+      <div className="space-y-5 p-4 pb-below-chart-ui">
         <section className="space-y-2">
           <div className="flex items-center justify-between gap-2">
             <h3 className="text-[11px] uppercase tracking-[0.12em] text-muted-foreground">

@@ -229,6 +229,14 @@
   .border-border-strong { border-color: hsl(var(--border-strong)); }
   .bg-paper-deep { background-color: hsl(var(--paper-deep)); }
   .text-highlight { color: hsl(var(--highlight)); }
+
+  /**
+   * Bottom breathing room so copy stays readable above chart brushes, compact timeline rails,
+   * workspace chrome, and notched-device safe areas.
+   */
+  .pb-below-chart-ui {
+    padding-bottom: max(3rem, calc(1rem + env(safe-area-inset-bottom, 0px)));
+  }
 }
 
 /* Subtle scrollbar */

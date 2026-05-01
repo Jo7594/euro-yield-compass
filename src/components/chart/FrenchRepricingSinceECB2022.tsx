@@ -404,7 +404,7 @@ export function FrenchRepricingSinceECB2022() {
   const latestRank = latestRow?.frRank ?? 1;
 
   return (
-    <div className="flex flex-col rounded-xl border border-border bg-card shadow-soft overflow-x-hidden">
+    <div className="flex min-w-0 flex-col rounded-xl border border-border bg-card shadow-soft overflow-x-clip">
       <div className="px-4 py-4 border-b border-border/70 bg-gradient-to-r from-[hsl(var(--negative-soft))] to-[hsl(var(--paper-deep))]">
         <p className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground mb-1">
           {t("chart.repricing.titleTiny")}
@@ -749,8 +749,8 @@ export function FrenchRepricingSinceECB2022() {
         </div>
       </div>
 
-      <div className="px-3 pb-4">
-        <div className="max-w-4xl rounded-xl border border-border/70 bg-paper-deep/25 px-3.5 py-3 text-left shadow-soft">
+      <div className="px-3 pb-below-chart-ui">
+        <div className="relative z-[1] max-w-4xl rounded-xl border border-border/70 bg-paper-deep/25 px-3.5 py-3 text-left shadow-soft">
           <p className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
             {t("chart.repricing.bottomReadTitle")}
           </p>

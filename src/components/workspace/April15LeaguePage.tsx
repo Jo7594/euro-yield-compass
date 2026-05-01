@@ -167,7 +167,7 @@ export function April15LeaguePage() {
         </table>
       </div>
 
-      <div className="px-4 sm:px-6 py-4 bg-gradient-to-t from-paper-deep/40 to-transparent border-t border-border/60">
+      <div className="relative z-[1] px-4 sm:px-6 pt-4 pb-below-chart-ui bg-gradient-to-t from-paper-deep/40 to-transparent border-t border-border/60">
         <p className="text-[11px] font-medium text-foreground">{t("aprilLeague.readTitle")}</p>
         <p className="text-[11px] text-muted-foreground mt-1.5 leading-relaxed">{t("aprilLeague.readBody")}</p>
       </div>

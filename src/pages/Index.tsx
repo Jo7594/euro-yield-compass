@@ -251,8 +251,8 @@ const Index = () => {
     else if (panel === 9) content = <LabEntryPage />;
 
     return (
-      <div className="flex-1 min-h-0 flex flex-col px-3 md:pl-10 md:pr-8 py-3 md:py-4 animate-fade-in">
-        <div className="max-w-6xl mx-auto w-full flex-1 min-h-0 flex flex-col">
+      <div className="w-full flex flex-col px-3 md:pl-10 md:pr-8 py-3 md:py-4 animate-fade-in">
+        <div className="max-w-6xl mx-auto w-full flex min-h-[45vh] flex-col">
           <WorkspacePanelErrorBoundary key={panel}>
             <Suspense fallback={<PanelFallback />}>{content}</Suspense>
           </WorkspacePanelErrorBoundary>
@@ -271,7 +271,7 @@ const Index = () => {
         <WorkspacePanelNav />
 
         <div
-          className="relative flex-1 flex flex-col min-h-0 overflow-y-auto overflow-x-clip"
+          className="relative flex-1 flex flex-col min-h-0 overflow-y-auto overflow-x-clip pb-below-chart-ui"
           data-workspace-scroll
         >
           {renderActivePanel(workspacePanel)}

@@ -484,7 +484,7 @@ export function AllCountriesYieldChart() {
 
   /* Pas d'overflow-hidden : Recharts 3 dessine via un inner « zero-size + overflow visible » ; hidden ferait disparaître le graphique. */
   return (
-    <div className="flex flex-col flex-1 min-h-0 rounded-xl border border-border bg-card shadow-soft overflow-x-hidden">
+    <div className="flex w-full min-w-0 flex-col rounded-xl border border-border bg-card shadow-soft overflow-x-clip">
       <div className="px-3 sm:px-4 pt-3 pb-2 shrink-0">
         <p className="text-[10px] uppercase tracking-[0.12em] text-muted-foreground mb-0.5">
           {t("chart.all.titleTiny")}
@@ -851,8 +851,8 @@ export function AllCountriesYieldChart() {
         </div>
       </div>
 
-      <div className="px-3 pb-4">
-        <div className="rounded-xl border border-border/70 bg-paper-deep/25 px-3.5 py-3 shadow-soft">
+      <div className="px-3 pb-below-chart-ui">
+        <div className="relative z-[1] rounded-xl border border-border/70 bg-paper-deep/25 px-3.5 py-3 shadow-soft">
           <p className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground">
             {t("chart.all.convergenceTitle")}
           </p>

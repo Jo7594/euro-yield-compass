@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import type { CountryCode } from "@/data/countries";
 import type { Benchmark } from "@/lib/finance";
-import { LAST_DATE } from "@/data/yields";
+import { DATES, LAST_DATE, nearestDate } from "@/data/yields";
 import type { AppLocale } from "@/i18n/locale";
 import { LOCALE_STORAGE_KEY, readStoredLocale } from "@/i18n/locale";
 
@@ -44,14 +44,14 @@ export const useAppStore = create<AppState>((set) => ({
   speed: 5, // trading days per tick
   selectedCountry: null,
   workspacePanel: 0,
-  setDate: (date) => set({ date }),
-  setBenchmark: (benchmark) => set({ benchmark }),
+  setDate: (date) => set({ date: DATES.includes(date) ? date : nearestDate(date) }),
+  setBenchmark: (benchmark) => set({ benchmark, playing: false }),
   toggleMetric: (m) =>
     set((s) => ({ visibleMetrics: { ...s.visibleMetrics, [m]: !s.visibleMetrics[m] } })),
   setPlaying: (playing) => set({ playing }),
   setSpeed: (speed) => set({ speed }),
-  selectCountry: (selectedCountry) => set({ selectedCountry }),
-  setWorkspacePanel: (workspacePanel) => set({ workspacePanel }),
+  selectCountry: (selectedCountry) => set({ selectedCountry, playing: false }),
+  setWorkspacePanel: (workspacePanel) => set({ workspacePanel, playing: false }),
   setLocale: (locale) => {
     if (typeof window !== "undefined") {
       window.localStorage.setItem(LOCALE_STORAGE_KEY, locale);

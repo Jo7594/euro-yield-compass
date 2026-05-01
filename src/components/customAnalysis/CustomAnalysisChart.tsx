@@ -224,7 +224,7 @@ export function CustomAnalysisChart({ fullSeries, chartSeries, fullPointCount }:
   const isEmpty = !chartSeries.length || !selected.length;
 
   return (
-    <div className="flex-1 min-w-0 p-3 sm:p-4 flex flex-col gap-2">
+    <div className="flex min-h-0 flex-1 min-w-0 flex-col gap-2 px-3 pt-3 sm:px-4 sm:pt-4 pb-below-chart-ui">
       {!isEmpty && (
         <div className="flex items-center justify-between gap-3 px-1">
           <p className="text-[11px] text-muted-foreground">

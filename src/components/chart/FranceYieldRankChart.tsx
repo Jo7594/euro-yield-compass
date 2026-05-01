@@ -206,7 +206,7 @@ export function FranceYieldRankChart() {
   );
 
   return (
-    <div className="flex flex-col rounded-xl border border-border bg-card shadow-soft overflow-x-hidden">
+    <div className="flex min-w-0 flex-col rounded-xl border border-border bg-card shadow-soft overflow-x-clip">
       <div className="px-4 py-4 border-b border-border/70 bg-gradient-to-r from-[hsl(var(--paper-deep))] to-[hsl(var(--accent)/0.08)]">
         <p className="text-[10px] uppercase tracking-[0.12em] text-muted-foreground mb-1">
           {t("chart.franceRank.tiny")}
@@ -369,7 +369,7 @@ export function FranceYieldRankChart() {
         </ResponsiveContainer>
       </div>
 
-      <div className="px-4 py-3 border-t border-border/70 bg-paper-deep/15">
+      <div className="relative z-[1] px-4 pt-3 pb-below-chart-ui border-t border-border/70 bg-paper-deep/15">
         <p className="text-[11px] text-muted-foreground leading-relaxed">{t("chart.franceRank.readBody")}</p>
       </div>
     </div>
