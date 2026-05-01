@@ -349,7 +349,7 @@ export const enMessages = {
   "aprilLeague.tiny": "15 April · season snapshot",
   "aprilLeague.title": "End-of-season league table",
   "aprilLeague.subtitle":
-    "Each year, on the last trading day on or before 15 April, all eleven sovereigns are sorted by 10 year yield — the highest borrowing cost leads the table, like a final league ladder. Spread vs Germany (basis points), with year-on-year moves in parentheses next to rank and spread.",
+    "Each year, on the last trading day on or before 15 April, all eleven sovereigns are sorted by 10 year yield: the highest borrowing cost leads the table, like a final league ladder. Spread vs Germany (basis points), with year-on-year moves in parentheses next to rank and spread.",
   "aprilLeague.season": "Season {year}",
   "aprilLeague.pickYear": "Season",
   "aprilLeague.colRank": "Rank",
@@ -720,7 +720,7 @@ const frMessages: { [K in keyof typeof enMessages]: string } = {
   "aprilLeague.tiny": "15 avril · tableau de saison",
   "aprilLeague.title": "Classement de « fin de saison »",
   "aprilLeague.subtitle":
-    "Chaque année, au dernier jour de bourse au plus tard le 15 avril, les onze souverains sont triés par rendement à 10 ans — le coût d’emprunt le plus élevé mène le tableau, comme un classement sportif final. Spread vs Allemagne (points de base), avec sur un an entre parenthèses à côté du rang et du spread.",
+    "Chaque année, au dernier jour de bourse au plus tard le 15 avril, les onze souverains sont triés par rendement à 10 ans : le coût d’emprunt le plus élevé mène le tableau, comme un classement sportif final. Spread vs Allemagne (points de base), avec sur un an entre parenthèses à côté du rang et du spread.",
   "aprilLeague.season": "Saison {year}",
   "aprilLeague.pickYear": "Saison",
   "aprilLeague.colRank": "Rang",
