@@ -23,6 +23,14 @@ export function OneYearHallOfFame() {
 
   const { globalMaxRise, globalMaxFall, byCountry, lastDate } = hof;
 
+  const countriesByMaxRiseDesc = useMemo(
+    () =>
+      [...COUNTRIES].sort(
+        (a, b) => byCountry[b.code].maxRise.bp - byCountry[a.code].maxRise.bp,
+      ),
+    [byCountry],
+  );
+
   return (
     <div className="mx-3 mb-3 rounded-2xl border border-border/80 bg-gradient-to-br from-[hsl(var(--paper-deep))] via-card to-[hsl(200_18%_96%)] shadow-soft overflow-hidden">
       <div className="px-3 sm:px-4 py-3 border-b border-border/60 bg-paper-deep/40">
@@ -97,9 +105,14 @@ export function OneYearHallOfFame() {
       </div>
 
       <div className="px-3 sm:px-4 pb-3">
-        <p className="text-[10px] uppercase tracking-[0.12em] text-muted-foreground mb-2 font-medium">
-          {t("chart.oneYear.hofPerCountry")}
-        </p>
+        <div className="mb-2 space-y-1">
+          <p className="text-[10px] uppercase tracking-[0.12em] text-muted-foreground font-medium">
+            {t("chart.oneYear.hofPerCountry")}
+          </p>
+          <p className="text-[11px] text-muted-foreground leading-snug max-w-3xl">
+            {t("chart.oneYear.hofPerCountryNote")}
+          </p>
+        </div>
         <div className="overflow-x-auto rounded-lg border border-border/70 bg-card/60">
           <table className="w-full min-w-[360px] text-[11px] sm:text-[12px]">
             <thead>
@@ -116,7 +129,7 @@ export function OneYearHallOfFame() {
               </tr>
             </thead>
             <tbody>
-              {COUNTRIES.map((c) => {
+              {countriesByMaxRiseDesc.map((c) => {
                 const r = byCountry[c.code];
                 return (
                   <tr key={c.code} className="border-b border-border/50 last:border-0 hover:bg-muted/15 transition-colors">

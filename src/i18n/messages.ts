@@ -210,6 +210,8 @@ export const enMessages = {
   "chart.oneYear.hofAsOfEnd": "At {date}",
   "chart.oneYear.hofVsOneYearAgo": "vs anchor {date}",
   "chart.oneYear.hofPerCountry": "Records by country",
+  "chart.oneYear.hofPerCountryNote":
+    "Same one-year definition as the chart: 10Y yield at D minus yield at the last trading day on or before D minus one calendar year (bp). Rows sorted by largest recorded rise (descending).",
   "chart.oneYear.hofColCountry": "Country",
   "chart.oneYear.hofColBestRise": "Largest rise",
   "chart.oneYear.hofColBestFall": "Largest fall",
@@ -579,6 +581,8 @@ const frMessages: { [K in keyof typeof enMessages]: string } = {
   "chart.oneYear.hofAsOfEnd": "Au {date}",
   "chart.oneYear.hofVsOneYearAgo": "vs repère {date}",
   "chart.oneYear.hofPerCountry": "Records par pays",
+  "chart.oneYear.hofPerCountryNote":
+    "Toujours sur 1 an calendaire comme le graphique : rendement 10Y à D moins rendement au dernier jour de bourse au plus tard D − 1 an (pb). Lignes triées par plus forte hausse enregistrée (décroissant).",
   "chart.oneYear.hofColCountry": "Pays",
   "chart.oneYear.hofColBestRise": "Plus forte hausse",
   "chart.oneYear.hofColBestFall": "Plus forte baisse",
