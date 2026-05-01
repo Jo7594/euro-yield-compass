@@ -1,5 +1,4 @@
 import { useMemo } from "react";
-import { Sparkles } from "lucide-react";
 import { COUNTRIES, COUNTRY_BY_CODE } from "@/data/countries";
 import { displayCountryName } from "@/i18n/countryDisplay";
 import { useDf } from "@/i18n/useDf";
@@ -99,11 +98,7 @@ export function NiceFiguresPage() {
   return (
     <div className="flex flex-col rounded-xl border border-border bg-card shadow-soft overflow-hidden">
       <div className="px-4 py-3 border-b border-border/70 bg-paper-deep/20">
-        <div className="flex items-start gap-2.5">
-          <div className="shrink-0 mt-0.5 flex h-9 w-9 items-center justify-center rounded-lg border border-highlight/25 bg-gradient-to-br from-amber-100/70 to-transparent">
-            <Sparkles className="h-4 w-4 text-amber-800/80" strokeWidth={1.75} />
-          </div>
-          <div className="min-w-0">
+        <div className="min-w-0">
             <p className="text-[10px] uppercase tracking-[0.12em] text-muted-foreground mb-0.5">{t("funStats.tiny")}</p>
             <h3 className="font-serif text-lg md:text-xl leading-tight">{t("funStats.title")}</h3>
             <p className="text-[12px] text-muted-foreground mt-1 max-w-3xl leading-relaxed">{t("funStats.subtitle")}</p>
@@ -112,7 +107,6 @@ export function NiceFiguresPage() {
             </p>
             <p className="text-[11px] text-foreground/85 mt-2 font-medium">{t("funStats.benchHint", { bench: benchName })}</p>
             <p className="text-[10px] text-muted-foreground mt-1">{t("funStats.rankingNote")}</p>
-          </div>
         </div>
       </div>
 

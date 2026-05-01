@@ -1,5 +1,4 @@
 import { useMemo, useState } from "react";
-import { Trophy } from "lucide-react";
 import { COUNTRY_BY_CODE } from "@/data/countries";
 import { displayCountryName } from "@/i18n/countryDisplay";
 import { useDf } from "@/i18n/useDf";
@@ -53,21 +52,16 @@ export function April15LeaguePage() {
           }}
         />
         <div className="relative flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
-          <div className="flex gap-3 min-w-0">
-            <div className="shrink-0 mt-0.5 flex h-11 w-11 items-center justify-center rounded-xl border border-amber-700/25 bg-gradient-to-br from-amber-100/90 to-amber-50/50 shadow-sm">
-              <Trophy className="h-5 w-5 text-amber-800/90" strokeWidth={1.75} />
-            </div>
-            <div className="min-w-0">
-              <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground font-medium">
-                {t("aprilLeague.tiny")}
-              </p>
-              <h2 className="font-serif text-[1.65rem] sm:text-[2rem] leading-tight tracking-tight text-foreground mt-1">
-                {t("aprilLeague.title")}
-              </h2>
-              <p className="text-[12px] sm:text-[13px] text-muted-foreground mt-2 max-w-2xl leading-relaxed">
-                {t("aprilLeague.subtitle")}
-              </p>
-            </div>
+          <div className="min-w-0">
+            <p className="text-[10px] uppercase tracking-[0.16em] text-muted-foreground font-medium">
+              {t("aprilLeague.tiny")}
+            </p>
+            <h2 className="font-serif text-[1.65rem] sm:text-[2rem] leading-tight tracking-tight text-foreground mt-1">
+              {t("aprilLeague.title")}
+            </h2>
+            <p className="text-[12px] sm:text-[13px] text-muted-foreground mt-2 max-w-2xl leading-relaxed">
+              {t("aprilLeague.subtitle")}
+            </p>
           </div>
         </div>
 

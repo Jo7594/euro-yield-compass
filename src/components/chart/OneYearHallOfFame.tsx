@@ -1,5 +1,5 @@
 import { useMemo } from "react";
-import { Award, TrendingDown, TrendingUp } from "lucide-react";
+import { TrendingDown, TrendingUp } from "lucide-react";
 import { COUNTRIES, COUNTRY_BY_CODE } from "@/data/countries";
 import { displayCountryName } from "@/i18n/countryDisplay";
 import { useDf } from "@/i18n/useDf";
@@ -34,19 +34,14 @@ export function OneYearHallOfFame() {
   return (
     <div className="mx-3 mb-3 rounded-2xl border border-border/80 bg-gradient-to-br from-[hsl(var(--paper-deep))] via-card to-[hsl(200_18%_96%)] shadow-soft overflow-hidden">
       <div className="px-3 sm:px-4 py-3 border-b border-border/60 bg-paper-deep/40">
-        <div className="flex items-start gap-2.5">
-          <div className="shrink-0 mt-0.5 flex h-9 w-9 items-center justify-center rounded-lg border border-amber-700/20 bg-gradient-to-br from-amber-100/80 to-amber-50/40">
-            <Award className="h-4 w-4 text-amber-800/85" strokeWidth={1.75} />
-          </div>
-          <div className="min-w-0">
-            <p className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground font-medium">
-              {t("chart.oneYear.hofTiny")}
-            </p>
-            <h4 className="font-serif text-base sm:text-lg leading-tight mt-0.5">{t("chart.oneYear.hofTitle")}</h4>
-            <p className="text-[11px] text-muted-foreground mt-1 leading-snug max-w-3xl">
-              {t("chart.oneYear.hofSubtitle")}
-            </p>
-          </div>
+        <div className="min-w-0">
+          <p className="text-[10px] uppercase tracking-[0.14em] text-muted-foreground font-medium">
+            {t("chart.oneYear.hofTiny")}
+          </p>
+          <h4 className="font-serif text-base sm:text-lg leading-tight mt-0.5">{t("chart.oneYear.hofTitle")}</h4>
+          <p className="text-[11px] text-muted-foreground mt-1 leading-snug max-w-3xl">
+            {t("chart.oneYear.hofSubtitle")}
+          </p>
         </div>
       </div>
 
