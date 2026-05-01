@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { parseISO, differenceInDays } from "date-fns";
 import { useAppStore } from "@/store/useAppStore";
-import { EVENTS, eventDescription, eventTitle } from "@/data/events";
+import { EVENTS, eventDescription, eventThatDay, eventTitle } from "@/data/events";
 import { eventCategoryMessageKey } from "@/i18n/eventCategory";
 import { useT } from "@/i18n/useT";
 import { useDf } from "@/i18n/useDf";
@@ -74,7 +74,13 @@ export function EventsFeed() {
                   <p className="text-[13.5px] font-medium leading-snug mt-1">
                     {eventTitle(e, locale)}
                   </p>
-                  <p className="text-[12px] text-muted-foreground mt-1 leading-snug">
+                  <div className="mt-2 rounded-md border border-border/80 bg-muted/45 px-2.5 py-2">
+                    <p className="text-[10px] uppercase tracking-[0.12em] text-muted-foreground">
+                      {t("events.thatDayLabel")}
+                    </p>
+                    <p className="text-[13px] text-foreground leading-snug mt-1">{eventThatDay(e, locale)}</p>
+                  </div>
+                  <p className="text-[12px] text-muted-foreground mt-2 leading-snug">
                     {eventDescription(e, locale)}
                   </p>
                 </div>

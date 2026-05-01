@@ -1,0 +1,226 @@
+{
+  "ranges": [
+    {
+      "start": "2010-01-05",
+      "end": "2010-02-05",
+      "en": "Early‑2010 euro‑area sovereign repricing: revised Greek deficit figures and austerity plans kept periphery spreads volatile as investors priced default and bailout risk.",
+      "fr": "Repricing souverain début 2010 dans la zone euro : révisions du déficit grec et plans d’austérité ont maintenu une forte volatilité des spreads périphériques autour du risque de défaut et de sauvetage."
+    },
+    {
+      "start": "2010-03-18",
+      "end": "2010-03-29",
+      "en": "Greek funding stress intensified; EU leaders moved toward an IMF‑coordinated rescue framework, driving sharp moves across periphery government bonds.",
+      "fr": "Tensions sur le financement de la Grèce ; les dirigeants européens ont avancé vers un cadre de soutien coordonné avec le FMI, avec des mouvements marqués sur la dette périphérique."
+    },
+    {
+      "start": "2010-04-30",
+      "end": "2010-06-09",
+      "en": "Peak Greek crisis phase before/around the first EU‑IMF programme (May 2010): downgrades, IMF/Eurogroup negotiations and acute volatility in Greek and periphery yields.",
+      "fr": "Phase aiguë de la crise grecque autour du premier programme UE‑FMI (mai 2010) : dégradations, négociations FMI/Eurogroupe et forte volatilité des rendements grecs et périphériques."
+    },
+    {
+      "start": "2010-09-27",
+      "end": "2010-09-27",
+      "en": "Autumn risk‑off in sovereign markets as banking‑sovereign links and periphery targets repriced ahead of Ireland stress later in Q4.",
+      "fr": "Risque‑off en septembre sur les obligations souveraines : lien banques‑États et spreads périphériques, avant les tensions irlandaises plus tard au quatrième trimestre."
+    },
+    {
+      "start": "2010-11-10",
+      "end": "2010-12-02",
+      "en": "Irish banking/sovereign stress culminating in an EU‑IMF assistance request; broad periphery spread widening and Bund rally dynamics.",
+      "fr": "Tensions irlandaises banques/État menant à une demande d’aide UE‑FMI ; élargissement des spreads périphériques et mouvements sur le Bund."
+    },
+    {
+      "start": "2011-01-07",
+      "end": "2011-01-07",
+      "en": "Year‑start funding jitters on periphery debt amid lingering Greece/Ireland concerns and heavy sovereign issuance calendars.",
+      "fr": "Tensions de financement en début d’année sur la dette périphérique (Grèce, Irlande) et calendriers d’émissions souveraines chargés."
+    },
+    {
+      "start": "2011-03-09",
+      "end": "2011-03-09",
+      "en": "Contagion fears from Greece/Ireland kept Portugal under pressure months before its formal bailout request.",
+      "fr": "Craintes de contagion depuis la Grèce et l’Irlande : le Portugal sous pression plusieurs mois avant sa demande formelle d’aide."
+    },
+    {
+      "start": "2011-04-06",
+      "end": "2011-04-20",
+      "en": "Portugal requests EU‑IMF assistance; markets repriced Spain/Italy credit risk as the crisis spread beyond the initial trio.",
+      "fr": "Le Portugal demande une aide UE‑FMI ; les marchés réévaluent le risque crédit espagnol et italien alors que la crise dépasse les trois premiers pays."
+    },
+    {
+      "start": "2011-05-09",
+      "end": "2011-05-25",
+      "en": "Ongoing Greece restructuring debate and euro‑area fiscal headlines kept sovereign curves jumpy ahead of summer summit cycles.",
+      "fr": "Débat sur une restructuration grecque et actualité budgétaire européenne : courbes souveraines nerveilles avant les cycles de sommets d’été."
+    },
+    {
+      "start": "2011-07-06",
+      "end": "2011-07-28",
+      "en": "Second Greek programme uncertainty, PSI talks and widening Italy/Spain spreads as investors questioned euro‑area firewall adequacy.",
+      "fr": "Incertitudes sur un deuxième programme grec, discussions PSI et élargissement des spreads italien/espagnol ; doutes sur l’ampleur du pare‑feu européen."
+    },
+    {
+      "start": "2011-08-08",
+      "end": "2011-08-10",
+      "en": "Global risk‑off after the US sovereign rating downgrade; Bunds rallied while periphery spreads gapped wider in a flight‑to‑quality episode.",
+      "fr": "Risque‑off mondial après la décote américaine ; hausse du Bund et spreads périphériques qui se creusent (flux refuge)."
+    },
+    {
+      "start": "2011-09-05",
+      "end": "2011-09-19",
+      "en": "Euro‑area recession fears and Greece default scenarios dominated; ECB secondary‑market purchases debated amid fragile bank funding.",
+      "fr": "Peur de récession zone euro et scénarios de défaut grec ; débats sur les achats de dette de la BCE dans un contexte de financement bancaire fragile."
+    },
+    {
+      "start": "2011-10-04",
+      "end": "2011-10-31",
+      "en": "Bank recapitalisation and EFSF leverage headlines; Italian political noise pushed BTP yields toward danger territory ahead of November turmoil.",
+      "fr": "Banques et levier du FESF ; tensions politiques italiennes poussant les rendements BTP vers des zones critiques avant la tourmente de novembre."
+    },
+    {
+      "start": "2011-11-02",
+      "end": "2011-12-13",
+      "en": "Italy near 7% yields, Berlusconi exit and Monti government; ECB SMP buying and intense summit diplomacy — peak euro‑crisis trading before December LTRO relief.",
+      "fr": "Italie proche de 7 %, départ de Berlusconi et gouvernement Monti ; achats SMP de la BCE et diplomatie intense — pic de la crise euro avant le LTRO de décembre."
+    },
+    {
+      "start": "2011-12-28",
+      "end": "2011-12-28",
+      "en": "Year‑end positioning and thin liquidity amplified residual sovereign spread volatility after the December ECB liquidity operations.",
+      "fr": "Fin d’année et liquidité réduite : volatilité résiduelle des spreads après les opérations de liquidité de la BCE en décembre."
+    },
+    {
+      "start": "2012-01-02",
+      "end": "2012-02-13",
+      "en": "Greek PSI bond‑swap countdown and deadline politics; fears of disorderly default drove violent swings across periphery curves.",
+      "fr": "Compte à rebours du PSI grec et tensions politiques ; crainte d’un défaut désordonné et mouvements violents sur les courbes périphériques."
+    },
+    {
+      "start": "2012-02-27",
+      "end": "2012-03-27",
+      "en": "Greek bond swap completion and credit‑events debate; programme reviews kept Portugal and periphery spreads reactive.",
+      "fr": "Finalisation de l’échange de titres grecs et débats sur les événements de crédit ; révisions de programme maintenant les spreads réactifs."
+    },
+    {
+      "start": "2012-04-23",
+      "end": "2012-05-31",
+      "en": "Dutch politics and Spanish banking/sovereign linkage worries; Greece’s inconclusive May election renewed break‑up fears.",
+      "fr": "Politique néerlandaise et lien banques‑Espagne ; élections grecques sans majorité en mai ravivant les craintes de rupture."
+    },
+    {
+      "start": "2012-06-18",
+      "end": "2012-07-05",
+      "en": "Greek repeat elections and EU summit hopes swung risk appetite; intense two‑way moves in periphery versus core bund pricing.",
+      "fr": "Second tour des législatives grecques et attentes de sommet UE : alternance rapide du risque sur la périphérie versus le Bund."
+    },
+    {
+      "start": "2012-08-02",
+      "end": "2012-09-07",
+      "en": "Spain regional financing stress and ECB meeting expectations ahead of the OMT framework announcement reduced Italian/Spanish tail risk on pledge news.",
+      "fr": "Financement des régions espagnoles et réunion de la BCE avant le cadre OMT ; réduction partielle du risque de queue italien/espagnol après la communication."
+    },
+    {
+      "start": "2012-09-26",
+      "end": "2012-10-17",
+      "en": "Spain hesitated on a full bailout request; rating actions and banking stress kept BTP/Bono‑Bund spreads choppy.",
+      "fr": "L’Espagne hésite sur une demande d’aide complète ; notations et tensions bancaires gardent les spreads BTP/Bono‑Bund volatils."
+    },
+    {
+      "start": "2013-01-02",
+      "end": "2013-07-12",
+      "en": "Cyprus bailout episode (March), Fed ‘taper talk’ and shifting global duration trades spilled into euro sovereign curves.",
+      "fr": "Plan chypriote (mars), débats sur le « taper » de la Fed et mouvements de duration mondiale se répercutant sur les courbes euro."
+    },
+    {
+      "start": "2014-01-15",
+      "end": "2014-06-05",
+      "en": "Low‑rate regime positioning; intermittent periphery spread swings around ECB forward guidance and ABS purchase announcements.",
+      "fr": "Régime de bas taux ; mouvements sporadiques des spreads autour des forward guidance et annonces d’achats d’ABS de la BCE."
+    },
+    {
+      "start": "2015-05-05",
+      "end": "2015-12-03",
+      "en": "Greece programme brinkmanship and capital controls shock (summer) overlapped with ECB QE; violent repricing in periphery versus Bund.",
+      "fr": "Crise des négociations grecques et contrôles des capitaux à l’été, en parallèle du QE de la BCE ; repricing marqué périphérie contre Bund."
+    },
+    {
+      "start": "2016-04-08",
+      "end": "2016-04-08",
+      "en": "Positioning around ECB April meeting and fragile inflation outlook kept core yields oscillating ahead of the Brexit referendum campaign.",
+      "fr": "Positionnement autour de la réunion d’avril de la BCE et perspectives d’inflation fragiles ; oscillations sur le cœur de courbe avant la campagne Brexit."
+    },
+    {
+      "start": "2016-06-24",
+      "end": "2016-06-27",
+      "en": "Brexit referendum outcome triggered a safe‑haven bid into Bunds and selective periphery spread widening as uncertainty spiked.",
+      "fr": "Résultat du référendum Brexit : flux refuge vers le Bund et élargissement ciblé des spreads périphériques sous le choc d’incertitude."
+    },
+    {
+      "start": "2016-07-15",
+      "end": "2016-07-15",
+      "en": "Geopolitical shock (Turkey coup attempt) fed short‑lived risk‑off across EM‑sensitive European assets and core rates.",
+      "fr": "Choc géopolitique (tentative de coup d’État en Turquie) : épisode risk‑off court sur les actifs européens sensibles et les taux core."
+    },
+    {
+      "start": "2016-11-10",
+      "end": "2016-11-10",
+      "en": "US election surprise repriced global inflation/fiscal expectations; euro‑area curves steepened and periphery spreads swung.",
+      "fr": "Surprise de l’élection américaine : réévaluation inflation/fiscalité mondiale ; courbes euro plus pentues et spreads périphériques volatils."
+    },
+    {
+      "start": "2017-04-24",
+      "end": "2017-10-09",
+      "en": "French election reduced break‑up premium; later Germany’s election and ECB taper hints moved Bund yields and periphery spreads.",
+      "fr": "Élection française réduisant la prime de rupture ; puis élections allemandes et discussions de « taper » BCE : Bund et spreads en mouvement."
+    },
+    {
+      "start": "2018-03-15",
+      "end": "2018-05-29",
+      "en": "Italian populist coalition fears and March‑2018 election fallout repriced BTP‑Bund risk; May‑June government formation spikes matched headlines.",
+      "fr": "Craintes sur une coalition populiste italienne après les élections de mars 2018 ; pics BTP‑Bund lors des négociations de formation du gouvernement."
+    },
+    {
+      "start": "2019-02-19",
+      "end": "2019-03-20",
+      "en": "Sharp dovish repricing as ECB pushed back hikes and launched TLTRO‑III; slowing euro‑area growth dragged Bund yields lower.",
+      "fr": "Repricing dovish marqué : la BCE recule les hausses et lance TLTRO‑III ; croissance zone euro en retard fait baisser les rendements du Bund."
+    },
+    {
+      "start": "2020-03-09",
+      "end": "2020-03-26",
+      "en": "COVID‑19 crash and ECB emergency PEPP (18 March) drove extreme flight‑to‑quality and violent repricing across euro sovereign curves.",
+      "fr": "Krach COVID‑19 et PEPP d’urgence de la BCE (18 mars) : flux refuge extrêmes et repricing violent sur les souverains européens."
+    },
+    {
+      "start": "2022-02-18",
+      "end": "2022-03-01",
+      "en": "Russia‑Ukraine invasion fears lifted energy‑linked inflation premia and volatility on euro rates ahead of the February‑24 attack.",
+      "fr": "Peur d’invasion russe en Ukraine : prime d’inflation liée à l’énergie et hausse de volatilité des taux euro avant le 24 février."
+    },
+    {
+      "start": "2022-06-13",
+      "end": "2022-06-23",
+      "en": "Front‑loaded ECB hiking signals plus inflation peaks repriced Bund yields sharply higher alongside periphery spread jitters.",
+      "fr": "Signaux de hausses BCE front‑loaded et pics d’inflation : forte remontée des rendements du Bund et nervosisme sur les spreads périphériques."
+    },
+    {
+      "start": "2022-07-22",
+      "end": "2022-11-30",
+      "en": "ECB tightening cycle, Italian political turmoil after Draghi’s coalition cracked, and volatile gilts/US rates spilled into euro sovereign spreads.",
+      "fr": "Cycle de durcissement BCE, tensions politiques en Italie après la coalition Draghi, volatilité des gilts et des taux US : répercussions sur les spreads euro."
+    },
+    {
+      "start": "2023-01-04",
+      "end": "2023-03-21",
+      "en": "US/European bank‑sector stress headlines (SVB, Credit Suisse) triggered flights‑to‑quality inside euro government bond markets.",
+      "fr": "Tensions bancaires américaines/européennes (SVB, Credit Suisse) : épisodes de flux refuge sur les obligations d’État de la zone euro."
+    },
+    {
+      "start": "2025-03-05",
+      "end": "2026-12-31",
+      "en": "Check contemporaneous ECB communications, inflation surprises and fiscal headlines for this session — dataset tail dates move with market regimes.",
+      "fr": "Voir communications BCE, surprises d’inflation et fiscalité pour cette séance — les dates en fin d’échantillon suivent les régimes de marché."
+    }
+  ]
+}

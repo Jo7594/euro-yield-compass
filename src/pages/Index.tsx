@@ -270,7 +270,10 @@ const Index = () => {
         <TopBar />
         <WorkspacePanelNav />
 
-        <div className="relative flex-1 flex flex-col min-h-0 overflow-x-hidden overflow-y-auto">
+        <div
+          className="relative flex-1 flex flex-col min-h-0 overflow-y-auto overflow-x-clip"
+          data-workspace-scroll
+        >
           {renderActivePanel(workspacePanel)}
         </div>
 

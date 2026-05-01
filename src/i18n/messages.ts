@@ -96,6 +96,7 @@ export const enMessages = {
   "events.nearest": "Nearest events",
   "events.clickHint": "Click an event to jump the timeline to that date.",
   "events.upcoming": "Upcoming",
+  "events.thatDayLabel": "That day",
   "events.cat.crisis": "Crisis",
   "events.cat.policy": "Policy",
   "events.cat.political": "Political",
@@ -110,6 +111,10 @@ export const enMessages = {
   "timeline.preset.covid": "COVID",
   "timeline.preset.tightening": "Tightening",
   "timeline.preset.today": "Today",
+  "timeline.episodeOnDate": "Episode at this date",
+  "timeline.episodeNearest": "Closest episode on the timeline",
+  "timeline.episodeDistance": "~{n} trading days from the active date",
+  "timeline.markerHint": "Tap a dot for details · hover on desktop",
 
   "chart.all.titleTiny": "Historical view",
   "chart.all.title": "All sovereigns, one timeline",
@@ -251,14 +256,36 @@ export const enMessages = {
     "Largest moves from one trading print to the next: 10Y yield and spread vs the benchmark you pick in the top bar.",
   "funStats.method":
     "Each row compares two consecutive sessions in this dataset (last available daily print). The “previous print” is the prior trading day in the series — not always the previous calendar day. When several calendar days sit between the two prints, that usually reflects weekends or days without a daily fixing; the last column states how many calendar days elapsed.",
+  "funStats.methodScope":
+    "Shock type uses the full panel on the same two prints. Global: about four-fifths or more of the other sovereigns move in the same direction with meaningful size (at least ~22% of this row’s absolute move, floor 1.2 bp). Regional: a smaller set co-moves (names in the cell). Local: no other country clears that bar. The yield and spread tables apply the same rule to yield changes and spread changes respectively.",
+  "funStats.methodHorizon":
+    "Comparison window: Print to print uses consecutive rows in this daily series. ~1 week uses the last available print on or before the end date minus seven calendar days (so you get roughly a week in the calendar, not a fixed weekday). ~1 month uses the last print on or before the same calendar day one month earlier (e.g. 12 Apr vs 12 Mar, with month-length rules), then nearest trading day when that day has no fixing.",
+  "funStats.moveContextNote":
+    "Macro column: when this session matches a site milestone you see its headline and exact calendar wording; otherwise you see an editorial euro‑area bond backdrop from dated ranges maintained offline (not a live internet lookup row‑by‑row). Tail‑period dates fall back to a generic ECB‑markets checklist.",
   "funStats.benchHint": "Spread column uses the benchmark selected above (Bench): {bench}.",
   "funStats.rankingNote":
-    "Top 5 per country, ranked by largest absolute move (bp). Sign shows direction on that session.",
+    "Top {n} per country, ranked by largest absolute move (bp). Sign shows direction on that session.",
+  "funStats.topLabel": "Rows per table",
+  "funStats.horizonLabel": "Window",
+  "funStats.horizonSession": "Print to print",
+  "funStats.horizonWeek": "~1 week",
+  "funStats.horizonMonth": "~1 month",
   "funStats.colRank": "#",
   "funStats.colEndDate": "End session",
+  "funStats.colMacroThatDay": "Macro context",
+  "funStats.colContextBackdrop": "Backdrop",
   "funStats.colDelta": "Δ bp",
   "funStats.colPrevPrint": "Previous print",
   "funStats.colCalendar": "Calendar",
+  "funStats.colShock": "Shock",
+  "funStats.scopeGlobal": "Global",
+  "funStats.scopeRegional": "Regional",
+  "funStats.scopeLocal": "Local",
+  "funStats.scopeTooltipGlobal":
+    "Most sovereigns in the panel moved in the same direction with comparable magnitude on this session.",
+  "funStats.scopeTooltipRegional": "Same-direction co-move on this session: {list}.",
+  "funStats.scopeTooltipLocal":
+    "Little or no other sovereign shows a same-direction move of similar scale on this session.",
   "funStats.gapConsecutive": "Next trading day (1 calendar day).",
   "funStats.gapMulti":
     "{n} calendar days since the previous print (e.g. weekend or consecutive non-trading days — no daily fixing in this series on those dates).",
@@ -486,6 +513,7 @@ const frMessages: { [K in keyof typeof enMessages]: string } = {
   "events.nearest": "Événements proches",
   "events.clickHint": "Cliquez un événement pour placer la timeline sur cette date.",
   "events.upcoming": "À venir",
+  "events.thatDayLabel": "Ce jour-là",
   "events.cat.crisis": "Crise",
   "events.cat.policy": "Politique monétaire",
   "events.cat.political": "Politique",
@@ -500,6 +528,10 @@ const frMessages: { [K in keyof typeof enMessages]: string } = {
   "timeline.preset.covid": "COVID",
   "timeline.preset.tightening": "Durcissement",
   "timeline.preset.today": "Aujourd’hui",
+  "timeline.episodeOnDate": "Épisode à cette date",
+  "timeline.episodeNearest": "Épisode le plus proche sur la frise",
+  "timeline.episodeDistance": "~{n} jours ouvrés par rapport à la date active",
+  "timeline.markerHint": "Touchez un point pour le détail · survol sur ordinateur",
 
   "chart.all.titleTiny": "Vue historique",
   "chart.all.title": "Tous les souverains, une seule timeline",
@@ -642,14 +674,36 @@ const frMessages: { [K in keyof typeof enMessages]: string } = {
     "Les plus forts écarts d’une cotation de bourse à la suivante : rendement 10 ans et spread vs le benchmark choisi dans la barre du haut.",
   "funStats.method":
     "Chaque ligne compare deux séances consécutives dans ce jeu de données (dernier print journalier disponible). La « cotation précédente » est le jour de bourse précédent dans la série — pas forcément la veille calendaire. Quand plusieurs jours calendaires s’écoulent entre les deux dates, c’est en général le week-end ou des jours sans fixing quotidien ; la dernière colonne indique combien de jours calendaires se sont écoulés.",
+  "funStats.methodScope":
+    "Le type de choc s’appuie sur tout le panel pour les mêmes deux cotations. Choc global : environ les quatre cinquièmes des autres pays bougent dans le même sens avec une taille non négligeable (au moins ~22 % du |Δ| de cette ligne, plancher 1,2 pb). Choc régional : un sous-ensemble co-bouge (noms dans la cellule). Choc local : aucun autre pays ne franchit ce seuil. Les tableaux rendement et spread appliquent la même règle aux variations de taux et de spread.",
+  "funStats.methodHorizon":
+    "Fenêtre de comparaison : cotation à cotation enchaîne deux lignes consécutives de cette série journalière. ~1 semaine prend la dernière cotation disponible au plus tard à « date de fin − 7 jours calendaires » (environ une semaine dans le calendrier, pas une semaine de bourse figée). ~1 mois prend la dernière cotation au plus tard le même jour calendaire un mois avant (ex. 12 avr. vs 12 mars, avec les règles de longueur de mois), puis le jour de bourse le plus proche si ce jour n’a pas de fixing.",
+  "funStats.moveContextNote":
+    "Colonne macro : si la séance coïncide avec un jalon du site, vous voyez son titre et le libellé calendaire ; sinon un arrière‑plan rédigé (plages de dates euro obligations), entretenu hors ligne — pas une recherche web en direct ligne par ligne. Les dates en fin d’échantillon renvoient à une consigne générique (BCE / marchés).",
   "funStats.benchHint": "Le spread utilise le benchmark sélectionné ci-dessus (Bench) : {bench}.",
   "funStats.rankingNote":
-    "Top 5 par pays, classés par plus grand écart absolu (pb). Le signe indique le sens du mouvement ce jour-là.",
+    "Top {n} par pays, classés par plus grand écart absolu (pb). Le signe indique le sens du mouvement ce jour-là.",
+  "funStats.topLabel": "Lignes par tableau",
+  "funStats.horizonLabel": "Fenêtre",
+  "funStats.horizonSession": "Cotation à cotation",
+  "funStats.horizonWeek": "~1 semaine",
+  "funStats.horizonMonth": "~1 mois",
   "funStats.colRank": "#",
   "funStats.colEndDate": "Date fin",
+  "funStats.colMacroThatDay": "Contexte macro",
+  "funStats.colContextBackdrop": "Arrière-plan",
   "funStats.colDelta": "Δ pb",
   "funStats.colPrevPrint": "Cotation précédente",
   "funStats.colCalendar": "Écart calendaire",
+  "funStats.colShock": "Choc",
+  "funStats.scopeGlobal": "Choc global",
+  "funStats.scopeRegional": "Choc régional",
+  "funStats.scopeLocal": "Choc local",
+  "funStats.scopeTooltipGlobal":
+    "La quasi-totalité du panel bouge dans le même sens avec une ampleur comparable sur cette séance.",
+  "funStats.scopeTooltipRegional": "Co-mouvement même sens sur cette séance : {list}.",
+  "funStats.scopeTooltipLocal":
+    "Peu ou pas d’autres pays ne montrent un mouvement de même sens et d’ampleur comparable sur cette séance.",
   "funStats.gapConsecutive": "Séance de bourse suivante (1 jour calendaire).",
   "funStats.gapMulti":
     "{n} jours calendaires depuis la cotation précédente (ex. week-end ou suite de jours sans fixing — pas de donnée quotidienne ces jours-là dans cette série).",

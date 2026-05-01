@@ -1,9 +1,12 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useAppStore } from "@/store/useAppStore";
 import { DATES, FIRST_DATE, LAST_DATE, nearestDate } from "@/data/yields";
-import { EVENTS, eventTitle } from "@/data/events";
+import { EVENTS, eventThatDay, eventTitle } from "@/data/events";
+import type { MessageKey } from "@/i18n/messages";
 import { useT } from "@/i18n/useT";
 import { useDf } from "@/i18n/useDf";
+import { timelineEpisodeContextForDate } from "@/lib/timelineEpisodeContext";
+import { cn } from "@/lib/utils";
 import { Slider } from "@/components/ui/slider";
 
 const CATEGORY_DOT: Record<string, string> = {
@@ -22,6 +25,13 @@ export function CompactTimelineStrip() {
   const locale = useAppStore((s) => s.locale);
   const date = useAppStore((s) => s.date);
   const setDate = useAppStore((s) => s.setDate);
+  const [pinnedTip, setPinnedTip] = useState<string | null>(null);
+
+  useEffect(() => {
+    setPinnedTip(null);
+  }, [date]);
+
+  const episodeCtx = useMemo(() => timelineEpisodeContextForDate(date), [date]);
 
   const idx = useMemo(() => DATES.indexOf(date), [date]);
 
@@ -44,8 +54,6 @@ export function CompactTimelineStrip() {
     return ticks;
   }, []);
 
-  const ariaLabel = t("chart.all.compactTimelineAria" as MessageKey);
-
   return (
     <div className="mt-2.5 pt-2.5 border-t border-border/70">
       <div className="flex items-baseline justify-between gap-2 mb-2 px-0.5">
@@ -57,30 +65,65 @@ export function CompactTimelineStrip() {
         </span>
       </div>
 
+      {episodeCtx && (
+        <div className="mb-2 rounded-md border border-border/80 bg-muted/50 px-2.5 py-2">
+          <p className="text-[9px] uppercase tracking-[0.12em] text-muted-foreground mb-0.5">
+            {episodeCtx.mode === "onDate" ? t("timeline.episodeOnDate") : t("timeline.episodeNearest")}
+          </p>
+          <p className="text-[12px] font-medium text-foreground leading-snug">{eventTitle(episodeCtx.event, locale)}</p>
+          <p className="text-[11px] text-foreground/95 mt-1 leading-snug">{eventThatDay(episodeCtx.event, locale)}</p>
+          {episodeCtx.mode === "nearest" && episodeCtx.tradingDaysAway > 0 && (
+            <p className="text-[9.5px] text-muted-foreground mt-1 tabular-nums">
+              {t("timeline.episodeDistance", { n: episodeCtx.tradingDaysAway })}
+            </p>
+          )}
+        </div>
+      )}
+
+      <p className="text-[9px] text-muted-foreground mb-1.5 px-0.5">{t("timeline.markerHint")}</p>
+
       <div className="relative pt-4 pb-4">
         <div className="absolute inset-x-0 top-0 h-4 pointer-events-none">
           {eventMarkers.map((e) => (
-            <div
+            <button
               key={e.date + eventTitle(e, locale)}
-              className="absolute -translate-x-1/2 group pointer-events-auto"
+              type="button"
+              className={cn(
+                "absolute -translate-x-1/2 top-0 group touch-manipulation bg-transparent border-0 p-0 cursor-pointer pointer-events-auto flex flex-col items-center min-w-[26px] min-h-[26px] justify-start",
+                pinnedTip === e.date && "z-30",
+              )}
               style={{ left: `${e.pct}%` }}
+              aria-expanded={pinnedTip === e.date}
+              aria-label={`${df(e.date, "d MMM yyyy")} — ${eventTitle(e, locale)}`}
+              onClick={(ev) => {
+                ev.stopPropagation();
+                setPinnedTip((p) => (p === e.date ? null : e.date));
+              }}
             >
-              <div className="flex flex-col items-center">
-                <span
-                  className={`h-1 w-1 rounded-full ${CATEGORY_DOT[e.category]} opacity-70 group-hover:opacity-100 transition-opacity`}
-                />
-                <span className="block w-px h-2 bg-border group-hover:bg-foreground/50 transition-colors" />
-              </div>
-              <div className="absolute bottom-full mb-1 left-1/2 -translate-x-1/2 hidden group-hover:block bg-popover text-popover-foreground text-[10px] px-2 py-1 rounded-md shadow-elevated whitespace-nowrap border border-border z-10 pointer-events-none">
-                <span className="tabular text-muted-foreground mr-1">{df(e.date, "MMM yyyy")}</span>
-                <span className="font-medium">{eventTitle(e, locale)}</span>
-              </div>
-            </div>
+              <span
+                className={`h-1 w-1 rounded-full shrink-0 ${CATEGORY_DOT[e.category]} opacity-80 group-hover:opacity-100 transition-opacity ${
+                  pinnedTip === e.date ? "opacity-100 ring-1 ring-offset-1 ring-offset-background ring-foreground/30" : ""
+                }`}
+              />
+              <span className="block w-px h-2 bg-border group-hover:bg-foreground/50 transition-colors" />
+              <span
+                className={cn(
+                  "absolute bottom-full mb-1 left-1/2 -translate-x-1/2 bg-popover text-popover-foreground text-[10px] px-2 py-1.5 rounded-md shadow-elevated max-w-[min(18rem,calc(100vw-2rem))] w-max text-left border border-border z-40 pointer-events-none",
+                  pinnedTip === e.date ? "block" : "hidden md:group-hover:block",
+                )}
+              >
+                <span className="block tabular text-muted-foreground mb-0.5">{df(e.date, "d MMM yyyy")}</span>
+                <span className="block font-medium leading-snug text-foreground">{eventTitle(e, locale)}</span>
+                <span className="block text-muted-foreground mt-1 leading-snug border-t border-border/60 pt-1">
+                  {eventThatDay(e, locale)}
+                </span>
+              </span>
+            </button>
           ))}
         </div>
 
         <Slider
-          aria-label={t("chart.all.compactTimelineAria")}
+          aria-label={t("chart.all.compactTimelineAria" satisfies MessageKey)}
           min={0}
           max={DATES.length - 1}
           step={1}

@@ -1,11 +1,13 @@
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Pause, Play, RotateCcw } from "lucide-react";
 import { useAppStore } from "@/store/useAppStore";
 import { DATES, FIRST_DATE, LAST_DATE, nearestDate } from "@/data/yields";
-import { EVENTS, eventTitle } from "@/data/events";
+import { EVENTS, eventThatDay, eventTitle } from "@/data/events";
 import type { MessageKey } from "@/i18n/messages";
 import { useT } from "@/i18n/useT";
 import { useDf } from "@/i18n/useDf";
+import { timelineEpisodeContextForDate } from "@/lib/timelineEpisodeContext";
+import { cn } from "@/lib/utils";
 import { Slider } from "@/components/ui/slider";
 
 const PRESET_KEYS: { labelKey: MessageKey; start: string; end: string }[] = [
@@ -33,6 +35,13 @@ export function Timeline() {
   const setPlaying = useAppStore((s) => s.setPlaying);
   const speed = useAppStore((s) => s.speed);
   const setSpeed = useAppStore((s) => s.setSpeed);
+  const [pinnedTip, setPinnedTip] = useState<string | null>(null);
+
+  useEffect(() => {
+    setPinnedTip(null);
+  }, [date]);
+
+  const episodeCtx = useMemo(() => timelineEpisodeContextForDate(date), [date]);
 
   const presets = useMemo(
     () => PRESET_KEYS.map((p) => ({ ...p, label: t(p.labelKey) })),
@@ -130,29 +139,68 @@ export function Timeline() {
           </div>
         </div>
 
+        {episodeCtx && (
+          <div className="mb-3 rounded-lg border border-border bg-muted/55 px-3 py-2.5 shadow-soft">
+            <p className="text-[10px] uppercase tracking-[0.12em] text-muted-foreground mb-1">
+              {episodeCtx.mode === "onDate"
+                ? t("timeline.episodeOnDate")
+                : t("timeline.episodeNearest")}
+            </p>
+            <p className="text-[13px] font-medium text-foreground leading-snug">
+              {eventTitle(episodeCtx.event, locale)}
+            </p>
+            <p className="text-[12px] text-foreground/95 mt-1.5 leading-relaxed">
+              {eventThatDay(episodeCtx.event, locale)}
+            </p>
+            {episodeCtx.mode === "nearest" && episodeCtx.tradingDaysAway > 0 && (
+              <p className="text-[10.5px] text-muted-foreground mt-1.5 tabular-nums">
+                {t("timeline.episodeDistance", { n: episodeCtx.tradingDaysAway })}
+              </p>
+            )}
+          </div>
+        )}
+
+        <p className="text-[10px] text-muted-foreground mb-2">{t("timeline.markerHint")}</p>
+
         {/* Track */}
         <div className="relative pt-5 pb-5">
           {/* Event markers above the track */}
           <div className="absolute inset-x-0 top-0 h-5 pointer-events-none">
             {eventMarkers.map((e) => (
-              <div
+              <button
                 key={e.date + eventTitle(e, locale)}
-                className="absolute -translate-x-1/2 group pointer-events-auto"
+                type="button"
+                className={cn(
+                  "absolute -translate-x-1/2 top-0 group touch-manipulation bg-transparent border-0 p-0 cursor-pointer pointer-events-auto flex flex-col items-center min-w-[28px] min-h-[28px] justify-start pt-0.5",
+                  pinnedTip === e.date && "z-30",
+                )}
                 style={{ left: `${e.pct}%` }}
+                aria-expanded={pinnedTip === e.date}
+                aria-label={`${df(e.date, "d MMM yyyy")} — ${eventTitle(e, locale)}`}
+                onClick={(ev) => {
+                  ev.stopPropagation();
+                  setPinnedTip((p) => (p === e.date ? null : e.date));
+                }}
               >
-                <div className="flex flex-col items-center">
-                  <span
-                    className={`h-1.5 w-1.5 rounded-full ${CATEGORY_DOT[e.category]} opacity-70 group-hover:opacity-100 transition-opacity`}
-                  />
-                  <span className="block w-px h-2.5 bg-border group-hover:bg-foreground/60 transition-colors" />
-                </div>
-                <div className="absolute bottom-full mb-2 left-1/2 -translate-x-1/2 hidden group-hover:block bg-popover text-popover-foreground text-[11px] px-2.5 py-1.5 rounded-md shadow-elevated whitespace-nowrap border border-border z-10 pointer-events-none">
-                  <span className="tabular text-muted-foreground mr-1.5">
-                    {df(e.date, "MMM yyyy")}
-                  </span>
-                  <span className="font-medium">{eventTitle(e, locale)}</span>
-                </div>
-              </div>
+                <span
+                  className={`h-1.5 w-1.5 rounded-full shrink-0 ${CATEGORY_DOT[e.category]} opacity-80 group-hover:opacity-100 transition-opacity ${
+                    pinnedTip === e.date ? "opacity-100 ring-2 ring-offset-2 ring-offset-background ring-foreground/25" : ""
+                  }`}
+                />
+                <span className="block w-px h-2.5 bg-border group-hover:bg-foreground/60 transition-colors" />
+                <span
+                  className={cn(
+                    "absolute bottom-full mb-2 left-1/2 -translate-x-1/2 bg-popover text-popover-foreground text-[11px] px-2.5 py-2 rounded-md shadow-elevated max-w-[min(20rem,calc(100vw-2rem))] w-max text-left border border-border z-40 pointer-events-none",
+                    pinnedTip === e.date ? "block" : "hidden md:group-hover:block",
+                  )}
+                >
+                  <div className="tabular text-muted-foreground mb-1">{df(e.date, "d MMM yyyy")}</div>
+                  <div className="font-medium leading-snug text-foreground">{eventTitle(e, locale)}</div>
+                  <div className="text-[10.5px] text-muted-foreground mt-1.5 leading-snug border-t border-border/60 pt-1.5">
+                    {eventThatDay(e, locale)}
+                  </div>
+                </span>
+              </button>
             ))}
           </div>
 

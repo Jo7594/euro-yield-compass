@@ -14,6 +14,8 @@ export function TopBar() {
   const t = useT();
   const [dark, setDark] = useState(false);
   const showMetricSettings = workspacePanel === 0;
+  /** Bench utile sur le classement (0) et « Chiffres sympa » (7) — aligné sur Index.tsx. */
+  const showBenchmarkSelect = workspacePanel === 0 || workspacePanel === 7;
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
@@ -56,7 +58,7 @@ export function TopBar() {
 
         {/* Controls */}
         <div className="flex items-center gap-2">
-          <BenchmarkSelect />
+          {showBenchmarkSelect && <BenchmarkSelect />}
           {showMetricSettings && <MetricSettings />}
           <LanguageSwitch />
           <button
