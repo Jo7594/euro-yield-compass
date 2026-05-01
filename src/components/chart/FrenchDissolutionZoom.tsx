@@ -240,28 +240,6 @@ export function FrenchDissolutionZoom() {
     return rows;
   }, []);
 
-  const initialSpreadBrushRange = useMemo(
-    () => brushRangeForDates(series as unknown as Array<Record<string, unknown>>, startDate, endDate),
-    [series, startDate, endDate],
-  );
-  const initialSpreadVsFranceBrushRange = useMemo(
-    () => brushRangeForDates(spreadVsFranceSeries as unknown as Array<Record<string, unknown>>, startDate, endDate),
-    [spreadVsFranceSeries, startDate, endDate],
-  );
-  const initialSpreadVsFranceBaseBrushRange = useMemo(
-    () =>
-      brushRangeForDates(
-        spreadVsFranceBaseSeries as unknown as Array<Record<string, unknown>>,
-        startDate,
-        endDate,
-      ),
-    [spreadVsFranceBaseSeries, startDate, endDate],
-  );
-  const initialYieldBrushRange = useMemo(
-    () => brushRangeForDates(yieldSeries as unknown as Array<Record<string, unknown>>, startDate, endDate),
-    [yieldSeries, startDate, endDate],
-  );
-
   const seriesCoarse = useMemo(() => downsampleRows(series, DISSOL_NAV_POINTS), [series]);
   const spreadVsFranceCoarse = useMemo(
     () => downsampleRows(spreadVsFranceSeries, DISSOL_NAV_POINTS),
@@ -272,6 +250,34 @@ export function FrenchDissolutionZoom() {
     [spreadVsFranceBaseSeries],
   );
   const yieldCoarse = useMemo(() => downsampleRows(yieldSeries, DISSOL_NAV_POINTS), [yieldSeries]);
+
+  /** Brush indices must be on the same coarse series as `CoarseBrushNavigator` / `rowsForBrushWindow`. */
+  const initialSpreadBrushRange = useMemo(
+    () => brushRangeForDates(seriesCoarse as unknown as Array<Record<string, unknown>>, startDate, endDate),
+    [seriesCoarse, startDate, endDate],
+  );
+  const initialSpreadVsFranceBrushRange = useMemo(
+    () =>
+      brushRangeForDates(
+        spreadVsFranceCoarse as unknown as Array<Record<string, unknown>>,
+        startDate,
+        endDate,
+      ),
+    [spreadVsFranceCoarse, startDate, endDate],
+  );
+  const initialSpreadVsFranceBaseBrushRange = useMemo(
+    () =>
+      brushRangeForDates(
+        spreadVsFranceBaseCoarse as unknown as Array<Record<string, unknown>>,
+        startDate,
+        endDate,
+      ),
+    [spreadVsFranceBaseCoarse, startDate, endDate],
+  );
+  const initialYieldBrushRange = useMemo(
+    () => brushRangeForDates(yieldCoarse as unknown as Array<Record<string, unknown>>, startDate, endDate),
+    [yieldCoarse, startDate, endDate],
+  );
 
   const effSpreadBrush = spreadBrushRange ?? initialSpreadBrushRange;
   const mainSpread = useMemo(
@@ -450,8 +456,9 @@ export function FrenchDissolutionZoom() {
         </div>
       </div>
 
-      <div className="px-2 pb-2" style={{ height: "max(520px, min(68dvh, 860px))" }}>
-        <ResponsiveContainer width="100%" height="100%" minHeight={520}>
+      <div className="px-2 pb-2 flex min-h-[520px] h-[max(520px,min(68vh,860px))] flex-col">
+        <div className="min-h-[460px] min-w-0 w-full flex-1">
+          <ResponsiveContainer width="100%" height="100%">
           <LineChart data={mainSpread} margin={{ top: 6, right: 12, bottom: 30, left: 2 }}>
             <CartesianGrid stroke="hsl(var(--border))" strokeDasharray="2 4" vertical={false} />
             <XAxis
@@ -513,6 +520,7 @@ export function FrenchDissolutionZoom() {
             })}
           </LineChart>
         </ResponsiveContainer>
+        </div>
         <CoarseBrushNavigator
           navigatorData={seriesCoarse as Array<Record<string, unknown>>}
           brushRange={effSpreadBrush}
@@ -539,8 +547,9 @@ export function FrenchDissolutionZoom() {
         </div>
       </div>
 
-      <div className="px-2 pb-2" style={{ height: "max(520px, min(68dvh, 860px))" }}>
-        <ResponsiveContainer width="100%" height="100%" minHeight={520}>
+      <div className="px-2 pb-2 flex min-h-[520px] h-[max(520px,min(68vh,860px))] flex-col">
+        <div className="min-h-[460px] min-w-0 w-full flex-1">
+          <ResponsiveContainer width="100%" height="100%">
           <LineChart data={mainSpreadVsFrance} margin={{ top: 6, right: 12, bottom: 30, left: 2 }}>
             <CartesianGrid stroke="hsl(var(--border))" strokeDasharray="2 4" vertical={false} />
             <XAxis
@@ -602,6 +611,7 @@ export function FrenchDissolutionZoom() {
             })}
           </LineChart>
         </ResponsiveContainer>
+        </div>
         <CoarseBrushNavigator
           navigatorData={spreadVsFranceCoarse as Array<Record<string, unknown>>}
           brushRange={effSpreadVsFr}
@@ -630,8 +640,9 @@ export function FrenchDissolutionZoom() {
         </div>
       </div>
 
-      <div className="px-2 pb-2" style={{ height: "max(520px, min(68dvh, 860px))" }}>
-        <ResponsiveContainer width="100%" height="100%" minHeight={520}>
+      <div className="px-2 pb-2 flex min-h-[520px] h-[max(520px,min(68vh,860px))] flex-col">
+        <div className="min-h-[460px] min-w-0 w-full flex-1">
+          <ResponsiveContainer width="100%" height="100%">
           <LineChart data={mainSpreadVsFranceBase} margin={{ top: 6, right: 12, bottom: 30, left: 2 }}>
             <CartesianGrid stroke="hsl(var(--border))" strokeDasharray="2 4" vertical={false} />
             <XAxis
@@ -697,6 +708,7 @@ export function FrenchDissolutionZoom() {
             })}
           </LineChart>
         </ResponsiveContainer>
+        </div>
         <CoarseBrushNavigator
           navigatorData={spreadVsFranceBaseCoarse as Array<Record<string, unknown>>}
           brushRange={effSpreadVsFrBase}
@@ -723,8 +735,9 @@ export function FrenchDissolutionZoom() {
         </div>
       </div>
 
-      <div className="px-2 pb-2" style={{ height: "max(520px, min(68dvh, 860px))" }}>
-        <ResponsiveContainer width="100%" height="100%" minHeight={520}>
+      <div className="px-2 pb-2 flex min-h-[520px] h-[max(520px,min(68vh,860px))] flex-col">
+        <div className="min-h-[460px] min-w-0 w-full flex-1">
+          <ResponsiveContainer width="100%" height="100%">
           <LineChart data={mainYield} margin={{ top: 6, right: 12, bottom: 30, left: 2 }}>
             <CartesianGrid stroke="hsl(var(--border))" strokeDasharray="2 4" vertical={false} />
             <XAxis
@@ -785,6 +798,7 @@ export function FrenchDissolutionZoom() {
             })}
           </LineChart>
         </ResponsiveContainer>
+        </div>
         <CoarseBrushNavigator
           navigatorData={yieldCoarse as Array<Record<string, unknown>>}
           brushRange={effYieldBrush}
