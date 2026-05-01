@@ -71,6 +71,26 @@ function sparkline(date: string, code: CountryCode, n = 90): { date: string; y: 
   return series.slice(start, idx + 1).map((r) => ({ date: r.date, y: r.yield_10y }));
 }
 
+export interface YieldOnlyRank {
+  rank: number;
+  code: CountryCode;
+  name: string;
+  flag: string;
+  yield: number;
+}
+
+/** Sovereigns ordered by 10Y yield (highest first) on the given trading date. */
+export function rankCountriesByYieldAtDate(date: string): YieldOnlyRank[] {
+  const rows = COUNTRIES.map((c) => ({
+    code: c.code,
+    name: c.name,
+    flag: c.flag,
+    yield: getYield(date, c.code) ?? 0,
+  }));
+  rows.sort((a, b) => b.yield - a.yield);
+  return rows.map((r, i) => ({ ...r, rank: i + 1 }));
+}
+
 export function buildRanking(date: string, benchmark: Benchmark): RankedRow[] {
   const benchY = getBenchmarkYield(date, benchmark);
   const rows: RankedRow[] = COUNTRIES.map((c) => {

@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { useAppStore } from "@/store/useAppStore";
 import { COUNTRY_BY_CODE } from "@/data/countries";
+import { displayCountryName } from "@/i18n/countryDisplay";
 import { formatBps, formatPct, type RankedRow } from "@/lib/finance";
 import { Sparkline } from "./Sparkline";
 
@@ -45,7 +46,9 @@ function VolBar({ vol }: { vol: number }) {
 export function CountryRow({ row }: { row: RankedRow }) {
   const visible = useAppStore((s) => s.visibleMetrics);
   const select = useAppStore((s) => s.selectCountry);
+  const locale = useAppStore((s) => s.locale);
   const country = COUNTRY_BY_CODE[row.code];
+  const name = displayCountryName(row.code, locale);
   const cols = [
     visible.yield, visible.spread, visible.change1d, visible.change1m,
     visible.change1y, visible.vol,
@@ -63,7 +66,7 @@ export function CountryRow({ row }: { row: RankedRow }) {
       onClick={() => select(row.code)}
       className="relative w-full text-left grid grid-cols-[44px_1fr_auto] md:grid-cols-[44px_minmax(190px,1.4fr)_repeat(var(--cols),minmax(72px,auto))_140px] items-center gap-3 px-4 md:px-5 py-3.5 row-hover group focus:outline-none focus-visible:bg-accent/40"
       style={{ ["--cols" as never]: cols }}
-      aria-label={`${country.name}, rank ${row.rank}, yield ${row.yield.toFixed(2)} percent`}
+      aria-label={`${name}, rank ${row.rank}, yield ${row.yield.toFixed(2)} percent`}
     >
       <span className="accent-rule" aria-hidden />
 
@@ -87,7 +90,7 @@ export function CountryRow({ row }: { row: RankedRow }) {
         </span>
         <div className="min-w-0">
           <p className="font-medium text-[14px] leading-tight truncate">
-            {country.name}
+            {name}
           </p>
           <p className="text-[10.5px] uppercase tracking-[0.14em] text-muted-foreground tabular mt-0.5">
             {row.code} · 10Y

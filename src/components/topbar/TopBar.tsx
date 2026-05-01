@@ -1,14 +1,19 @@
 import { useEffect, useState } from "react";
 import { Moon, Sun, BookOpen } from "lucide-react";
-import { format, parseISO } from "date-fns";
 import { useAppStore } from "@/store/useAppStore";
+import { useDf } from "@/i18n/useDf";
+import { useT } from "@/i18n/useT";
 import { BenchmarkSelect } from "./BenchmarkSelect";
 import { MetricSettings } from "./MetricSettings";
-import { RankMetricToggle } from "./RankMetricToggle";
+import { LanguageSwitch } from "./LanguageSwitch";
 
 export function TopBar() {
   const date = useAppStore((s) => s.date);
+  const workspacePanel = useAppStore((s) => s.workspacePanel);
+  const df = useDf();
+  const t = useT();
   const [dark, setDark] = useState(false);
+  const showRankingControls = workspacePanel === 0;
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
@@ -34,7 +39,7 @@ export function TopBar() {
               Euro Yield Race
             </h1>
             <p className="hidden md:block text-[11px] uppercase tracking-[0.14em] text-muted-foreground mt-1">
-              Sovereign yields · ranking dynamics · 2010 → today
+              {t("topbar.tagline")}
             </p>
           </div>
         </div>
@@ -43,23 +48,27 @@ export function TopBar() {
 
         {/* Active date */}
         <div className="hidden md:flex flex-col items-end leading-tight mr-2 border-r border-border pr-5">
-          <span className="text-tiny">Active date</span>
+          <span className="text-tiny">{t("topbar.activeDate")}</span>
           <span className="font-serif text-[20px] tabular leading-tight mt-0.5">
-            {format(parseISO(date), "d MMM yyyy")}
+            {df(date, "d MMM yyyy")}
           </span>
         </div>
 
         {/* Controls */}
         <div className="flex items-center gap-2">
-          <RankMetricToggle />
-          <BenchmarkSelect />
-          <MetricSettings />
+          {showRankingControls && (
+            <>
+              <BenchmarkSelect />
+              <MetricSettings />
+            </>
+          )}
+          <LanguageSwitch />
           <button
             onClick={scrollToMethodology}
             className="hidden md:inline-flex items-center gap-1.5 h-9 px-2.5 rounded-md text-[11px] uppercase tracking-[0.12em] text-muted-foreground hover:text-foreground hover:bg-accent/50 transition-colors"
           >
             <BookOpen className="h-3.5 w-3.5" />
-            Method
+            {t("topbar.method")}
           </button>
           <button
             onClick={() => setDark((d) => !d)}

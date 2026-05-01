@@ -1,13 +1,18 @@
 {
-  "name": "vite_react_shadcn_ts",
+  "name": "euro-yield-compass",
   "private": true,
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/precompute_yields.mjs",
+    "prebuild": "node scripts/precompute_yields.mjs",
     "dev": "vite",
     "build": "vite build",
     "build:dev": "vite build --mode development",
+    "precompute": "node scripts/precompute_yields.mjs",
     "lint": "eslint .",
+    "validate:data": "python3 scripts/validate_symbol_mapping.py",
+    "validate:data:te": "python3 scripts/validate_mapping_vs_te_pages.py",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest"
@@ -80,7 +85,6 @@
     "eslint-plugin-react-refresh": "^0.4.20",
     "globals": "^15.15.0",
     "jsdom": "^20.0.3",
-    "lovable-tagger": "^1.1.13",
     "postcss": "^8.5.6",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.8.3",

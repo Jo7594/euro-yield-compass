@@ -1,16 +1,22 @@
 import { useMemo } from "react";
-import { format, parseISO, differenceInDays } from "date-fns";
+import { parseISO, differenceInDays } from "date-fns";
 import { useAppStore } from "@/store/useAppStore";
-import { EVENTS } from "@/data/events";
+import { EVENTS, eventDescription, eventTitle } from "@/data/events";
+import { eventCategoryMessageKey } from "@/i18n/eventCategory";
+import { useT } from "@/i18n/useT";
+import { useDf } from "@/i18n/useDf";
 
-const CATEGORY_STYLES: Record<string, { dot: string; label: string }> = {
-  crisis: { dot: "bg-[hsl(var(--negative))]", label: "Crisis" },
-  policy: { dot: "bg-[hsl(var(--primary))]", label: "Policy" },
-  political: { dot: "bg-foreground", label: "Political" },
-  shock: { dot: "bg-[hsl(var(--highlight))]", label: "Shock" },
+const CATEGORY_DOT: Record<string, string> = {
+  crisis: "bg-[hsl(var(--negative))]",
+  policy: "bg-[hsl(var(--primary))]",
+  political: "bg-foreground",
+  shock: "bg-[hsl(var(--highlight))]",
 };
 
 export function EventsFeed() {
+  const t = useT();
+  const df = useDf();
+  const locale = useAppStore((s) => s.locale);
   const date = useAppStore((s) => s.date);
   const setDate = useAppStore((s) => s.setDate);
 
@@ -28,14 +34,15 @@ export function EventsFeed() {
     <section className="space-y-3">
       <header className="flex items-end justify-between gap-3 pb-1">
         <div>
-          <p className="text-tiny mb-1">Historical context</p>
-          <h3 className="font-serif text-[22px] leading-none">Nearest events</h3>
+          <p className="text-tiny mb-1">{t("events.context")}</p>
+          <h3 className="font-serif text-[22px] leading-none">{t("events.nearest")}</h3>
         </div>
       </header>
 
       <ol className="rounded-lg border border-border bg-card divide-y divide-border/60 shadow-soft overflow-hidden">
         {sorted.map((e) => {
-          const tone = CATEGORY_STYLES[e.category];
+          const dot = CATEGORY_DOT[e.category];
+          const catLabel = t(eventCategoryMessageKey(e.category));
           const isPast = differenceInDays(parseISO(date), parseISO(e.date)) > 0;
           return (
             <li key={e.date + e.title}>
@@ -45,7 +52,7 @@ export function EventsFeed() {
               >
                 <div className="flex flex-col items-center pt-1 shrink-0">
                   <span
-                    className={`inline-block h-2 w-2 rounded-full ${tone.dot}`}
+                    className={`inline-block h-2 w-2 rounded-full ${dot}`}
                     aria-hidden
                   />
                   <span className="block w-px flex-1 bg-border mt-1 group-last:hidden" />
@@ -53,22 +60,22 @@ export function EventsFeed() {
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline gap-2 flex-wrap">
                     <span className="text-[11px] tabular text-muted-foreground">
-                      {format(parseISO(e.date), "d MMM yyyy")}
+                      {df(e.date, "d MMM yyyy")}
                     </span>
                     <span className="text-[9.5px] uppercase tracking-[0.14em] text-muted-foreground">
-                      {tone.label}
+                      {catLabel}
                     </span>
                     {!isPast && (
                       <span className="text-[9.5px] uppercase tracking-[0.14em] text-[hsl(var(--highlight))]">
-                        Upcoming
+                        {t("events.upcoming")}
                       </span>
                     )}
                   </div>
                   <p className="text-[13.5px] font-medium leading-snug mt-1">
-                    {e.title}
+                    {eventTitle(e, locale)}
                   </p>
                   <p className="text-[12px] text-muted-foreground mt-1 leading-snug">
-                    {e.description}
+                    {eventDescription(e, locale)}
                   </p>
                 </div>
               </button>
@@ -77,7 +84,7 @@ export function EventsFeed() {
         })}
       </ol>
       <p className="text-[10.5px] text-muted-foreground/80 px-1">
-        Click an event to jump the timeline to that date.
+        {t("events.clickHint")}
       </p>
     </section>
   );

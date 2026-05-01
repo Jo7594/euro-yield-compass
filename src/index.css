@@ -218,6 +218,11 @@
   .pill-pos { @apply bg-[hsl(var(--positive-soft))] text-[hsl(var(--positive))]; }
   .pill-neg { @apply bg-[hsl(var(--negative-soft))] text-[hsl(var(--negative))]; }
   .pill-flat { @apply bg-muted text-muted-foreground; }
+
+  /* react-day-picker range: same calendar day = start & end of range */
+  button[name="day"].day-range-start.day-range-end {
+    border-radius: var(--radius);
+  }
 }
 
 @layer utilities {
