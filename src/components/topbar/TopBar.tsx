@@ -13,7 +13,7 @@ export function TopBar() {
   const df = useDf();
   const t = useT();
   const [dark, setDark] = useState(false);
-  const showRankingControls = workspacePanel === 0;
+  const showMetricSettings = workspacePanel === 0;
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", dark);
@@ -56,12 +56,8 @@ export function TopBar() {
 
         {/* Controls */}
         <div className="flex items-center gap-2">
-          {showRankingControls && (
-            <>
-              <BenchmarkSelect />
-              <MetricSettings />
-            </>
-          )}
+          <BenchmarkSelect />
+          {showMetricSettings && <MetricSettings />}
           <LanguageSwitch />
           <button
             onClick={scrollToMethodology}
