@@ -215,8 +215,7 @@ export const enMessages = {
   "chart.oneYear.hofColCountry": "Country",
   "chart.oneYear.hofColBestRise": "Largest rise",
   "chart.oneYear.hofColBestFall": "Largest fall",
-  "chart.oneYear.hofFootnote":
-    "Full sample through {date}. Updates automatically when the imported yield file is rebuilt.",
+  "chart.oneYear.hofFootnote": "Full sample through {date}.",
 
   "chart.franceRank.tiny": "Sovereign ranks · 10Y yields",
   "chart.franceRank.title": "Rank in the 10Y yield league table",
@@ -607,8 +606,7 @@ const frMessages: { [K in keyof typeof enMessages]: string } = {
   "chart.oneYear.hofColCountry": "Pays",
   "chart.oneYear.hofColBestRise": "Plus forte hausse",
   "chart.oneYear.hofColBestFall": "Plus forte baisse",
-  "chart.oneYear.hofFootnote":
-    "Série complète jusqu’au {date}. Se met à jour quand le fichier de rendements est régénéré.",
+  "chart.oneYear.hofFootnote": "Série complète jusqu’au {date}.",
 
   "chart.franceRank.tiny": "Rangs souverains · taux 10 ans",
   "chart.franceRank.title": "Rang dans le classement des taux 10 ans",
