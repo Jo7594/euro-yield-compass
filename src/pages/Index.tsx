@@ -244,11 +244,11 @@ const Index = () => {
     else if (panel === 2) content = <FrenchDissolutionZoom />;
     else if (panel === 3) content = <FrenchRepricingSinceECB2022 />;
     else if (panel === 4) content = <OneYearYieldChangeSignedLog />;
-    else if (panel === 5) content = <WhyThisWebsitePage />;
-    else if (panel === 6) content = <LabEntryPage />;
-    else if (panel === 7) content = <FranceYieldRankChart />;
-    else if (panel === 8) content = <April15LeaguePage />;
-    else if (panel === 9) content = <NiceFiguresPage />;
+    else if (panel === 5) content = <FranceYieldRankChart />;
+    else if (panel === 6) content = <April15LeaguePage />;
+    else if (panel === 7) content = <NiceFiguresPage />;
+    else if (panel === 8) content = <WhyThisWebsitePage />;
+    else if (panel === 9) content = <LabEntryPage />;
 
     return (
       <div className="flex-1 min-h-0 flex flex-col px-3 md:pl-10 md:pr-8 py-3 md:py-4 animate-fade-in">

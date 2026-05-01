@@ -18,7 +18,7 @@ interface AppState {
   playing: boolean;
   speed: number; // days per tick
   selectedCountry: CountryCode | null;
-  /** 0 = ranking, 1 = all-countries charts, 2 = FR dissolution, 3 = FR repricing, 4 = 1Y moves, 5 = rationale, 6 = lab entry, 7 = France yield rank, 8 = April 15 league, 9 = nice figures */
+  /** 0 = ranking, 1 = all-countries, 2 = FR dissolution, 3 = FR repricing, 4 = 1Y moves, 5 = France yield rank, 6 = April 15 league, 7 = nice figures, 8 = rationale (bond chart), 9 = lab entry (always last) */
   workspacePanel: WorkspacePanel;
   locale: AppLocale;
   setDate: (d: string) => void;
