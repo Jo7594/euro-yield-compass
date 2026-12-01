@@ -92,6 +92,6 @@ The test suite includes checks for rank construction, extreme movements and cust
 
 ## Author
 
-Jonathan Smidt-Asschalita — Economics Research, Sciences Po.
+Jonathan Smidtas Schalita — Economics Research, Sciences Po.
 
 Independent computational project in sovereign debt markets, monetary economics and financial data analysis. Developed using AI-assisted software engineering workflows.
